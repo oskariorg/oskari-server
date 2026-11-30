@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureIterator;
@@ -17,7 +17,7 @@ import org.geotools.api.feature.simple.SimpleFeatureType;
 import org.geotools.api.referencing.FactoryException;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.api.referencing.operation.MathTransform;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 
 import org.locationtech.jts.geom.Geometry;
 
@@ -86,17 +86,17 @@ public class FeatureCollectionParsers {
      * Read Features from FeatureSource to memory (ensure they won't
      * disappear when DataStore#dispose() is called) while transforming
      * their geometries from source projection to target projection
-     * @throws UserLayerException lots can go wrong
+     * @throws FeatureParseException lots can go wrong
      */
     public static SimpleFeatureCollection read(SimpleFeatureSource src,
-            CoordinateReferenceSystem sourceCRS, CoordinateReferenceSystem targetCRS) throws ServiceException, UserLayerException {
+            CoordinateReferenceSystem sourceCRS, CoordinateReferenceSystem targetCRS) throws ServiceException, FeatureParseException {
         return read(() -> src.getFeatures(), sourceCRS, targetCRS);
     }
 
     static SimpleFeatureCollection read(
         Callable<SimpleFeatureCollection> providerFn,
         CoordinateReferenceSystem sourceCRS,
-        CoordinateReferenceSystem targetCRS) throws ServiceException, UserLayerException {
+        CoordinateReferenceSystem targetCRS) throws ServiceException, FeatureParseException {
         MathTransform transform = getTransform(sourceCRS, targetCRS);
         boolean firstGeom = true;
         try {
@@ -137,17 +137,17 @@ public class FeatureCollectionParsers {
             }
             return fc;
         } catch (Exception e) {
-            throw new UserLayerException("Failed to read feature collection from source: " + e.getMessage(),
-                        UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Failed to read feature collection from source: " + e.getMessage(),
+                        FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         }
     }
 
     public static MathTransform getTransform(
             CoordinateReferenceSystem sourceCRS,
-            CoordinateReferenceSystem targetCRS) throws UserLayerException, ServiceException {
+            CoordinateReferenceSystem targetCRS) throws FeatureParseException, ServiceException {
         if (sourceCRS == null) {
-            throw new UserLayerException("sourceCRS must be known!",
-                    UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.NO_SOURCE_EPSG);
+            throw new FeatureParseException("sourceCRS must be known!",
+                    FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.NO_SOURCE_EPSG);
         }
         if (targetCRS == null) {
             throw new ServiceException("targetCRS isn't configured in Oskari properties");

@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.File;
 import java.net.URISyntaxException;
@@ -17,7 +17,6 @@ import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
-import org.oskari.map.userlayer.service.UserLayerException;
 
 import fi.nls.oskari.service.ServiceException;
 
@@ -25,7 +24,7 @@ public class GeoJSONParserTest {
 
     @Test
     public void testParse() throws ServiceException, URISyntaxException, NoSuchAuthorityCodeException, FactoryException {
-        File file = new File(GeoJSONParserTest.class.getResource("myplaces_export.json").toURI());
+        File file = new File(GeoJSONParserTest.class.getResource("geojson_export.json").toURI());
         CoordinateReferenceSystem sourceCRS = null; // Should auto detect based on Named CRS object
         CoordinateReferenceSystem targetCRS = CRS.decode("EPSG:3857");
 
@@ -52,13 +51,13 @@ public class GeoJSONParserTest {
 
     @Test
     public void testParseNoCrs() throws ServiceException, URISyntaxException, NoSuchAuthorityCodeException, FactoryException {
-        File file = new File(GeoJSONParserTest.class.getResource("myplaces_export_no_crs.json").toURI());
+        File file = new File(GeoJSONParserTest.class.getResource("geojson_export_no_crs.json").toURI());
         CoordinateReferenceSystem targetCRS = CRS.decode("EPSG:3067");
 
         GeoJSONParser parser = new GeoJSONParser();
 
         // No sourceCRS available (from user or detected from file)
-        Assertions.assertThrows(UserLayerException.class, () -> parser.parse(file, null, targetCRS));
+        Assertions.assertThrows(FeatureParseException.class, () -> parser.parse(file, null, targetCRS));
 
         // Override sourceCRS
         CoordinateReferenceSystem sourceCRS = CRS.decode("EPSG:3857");

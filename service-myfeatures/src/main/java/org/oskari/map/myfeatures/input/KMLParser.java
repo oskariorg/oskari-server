@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -23,7 +23,7 @@ import org.geotools.xsd.PullParser;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 import org.geotools.api.referencing.operation.MathTransform;
 import org.xml.sax.SAXException;
 
@@ -84,11 +84,11 @@ public class KMLParser implements FeatureCollectionParser {
             }
             return processFeatures(targetCRS, fc, extendedData);
         } catch (XMLStreamException e) {
-            throw new UserLayerException("XMLStreamException occured: " + e.getMessage(), UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("XMLStreamException occured: " + e.getMessage(), FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         } catch (IOException e) {
             throw new ServiceException("IOException occured: " + e.getMessage());
         } catch (SAXException e) {
-            throw new UserLayerException("Invalid KML file: " + e.getMessage(), UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Invalid KML file: " + e.getMessage(), FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         }
     }
 

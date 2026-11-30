@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import fi.nls.oskari.service.ServiceException;
 import org.geotools.data.simple.SimpleFeatureCollection;

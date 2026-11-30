@@ -1,11 +1,11 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.File;
 
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.referencing.CRS;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 import org.oskari.maplayer.GeoJSONStringReader;
 
 import fi.nls.oskari.service.ServiceException;
@@ -29,11 +29,11 @@ public class GeoJSONParser implements FeatureCollectionParser {
                 ? src
                 : FeatureCollectionParsers.read(() -> src, sourceCRS, targetCRS);
         } catch (ServiceException e) {
-            // forward error on read: if in file UserLayerException. if in service ServiceException
+            // forward error on read: if in file FeatureParseException. if in service ServiceException
             throw e;
         } catch (Exception e) {
-            throw new UserLayerException("Failed to parse GeoJSON: " + e.getMessage(),
-                    UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Failed to parse GeoJSON: " + e.getMessage(),
+                    FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         }
     }
 

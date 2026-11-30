@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 public class JSONParser extends GeoJSONParser {
 

@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.File;
 import java.io.Serializable;
@@ -12,7 +12,7 @@ import org.geotools.api.data.DataStoreFinder;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 
 import fi.nls.oskari.service.ServiceException;
 
@@ -30,8 +30,8 @@ public class MIFParser implements FeatureCollectionParser {
         try {
             url = file.toURI().toURL();
         } catch (MalformedURLException e) {
-            throw new UserLayerException("Failed to parse MIF: " + e.getMessage(),
-                    UserLayerException.ErrorType.PARSER);
+            throw new FeatureParseException("Failed to parse MIF: " + e.getMessage(),
+                    FeatureParseException.ErrorType.PARSER);
         }
 
         Map<String, Serializable> params = new HashMap<>();
@@ -50,11 +50,11 @@ public class MIFParser implements FeatureCollectionParser {
             }
             return FeatureCollectionParsers.read(source, sourceCRS, targetCRS);
         } catch (ServiceException e) {
-            // forward error on read: if in file UserLayerException. if in service ServiceException
+            // forward error on read: if in file FeatureParseException. if in service ServiceException
             throw e;
         } catch (Exception e) {
-            throw new UserLayerException("Failed to parse MIF: " + e.getMessage(),
-                    UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Failed to parse MIF: " + e.getMessage(),
+                    FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         } finally {
             if (store != null) {
                 store.dispose();

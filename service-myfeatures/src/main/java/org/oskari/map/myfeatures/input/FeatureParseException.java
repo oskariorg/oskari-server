@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.service;
+package org.oskari.map.myfeatures.input;
 
 import java.util.Map;
 import java.util.Set;
@@ -9,26 +9,26 @@ import org.json.JSONObject;
 import fi.nls.oskari.service.ServiceException;
 import fi.nls.oskari.util.JSONHelper;
 
-public class UserLayerException extends ServiceException {
+public class FeatureParseException extends ServiceException {
     private JSONObject options;
     private static final long serialVersionUID = 1L;
     private static final String ERROR_KEY = "error";
     private static final String CAUSE_KEY = "cause";
 
-    public UserLayerException(final String message, final Exception e) {
+    public FeatureParseException(final String message, final Exception e) {
         super(message, e);
     }
 
-    public UserLayerException(final String message) {
+    public FeatureParseException(final String message) {
         super(message);
     }
 
-    public UserLayerException (final String message, ErrorType error) {
+    public FeatureParseException (final String message, ErrorType error) {
         super(message);
         this.options = error.getJSON();
     }
 
-    public UserLayerException (final String message, ErrorType error, ErrorType additionalError) {
+    public FeatureParseException (final String message, ErrorType error, ErrorType additionalError) {
         super(message);
         JSONObject json = error.getJSON();
         JSONHelper.putValue(json, CAUSE_KEY, additionalError.getErrorKey());

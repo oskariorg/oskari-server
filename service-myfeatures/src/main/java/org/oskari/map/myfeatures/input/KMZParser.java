@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -11,7 +11,7 @@ import java.util.zip.ZipInputStream;
 
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.data.simple.SimpleFeatureCollection;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 
 import fi.nls.oskari.service.ServiceException;
 
@@ -42,7 +42,7 @@ public class KMZParser implements FeatureCollectionParser {
         }
     }
 
-    private File extractKml(File kmzFile) throws UserLayerException {
+    private File extractKml(File kmzFile) throws FeatureParseException {
         try (InputStream in = Files.newInputStream(kmzFile.toPath());
                 ZipInputStream zis = new ZipInputStream(in, StandardCharsets.UTF_8)) {
             ZipEntry ze;
@@ -58,11 +58,11 @@ public class KMZParser implements FeatureCollectionParser {
                     return out;
                 }
             }
-            throw new UserLayerException("KMZ file does not contain a .kml entry",
-                    UserLayerException.ErrorType.NO_FILE);
+            throw new FeatureParseException("KMZ file does not contain a .kml entry",
+                    FeatureParseException.ErrorType.NO_FILE);
         } catch (IOException e) {
-            throw new UserLayerException("Failed to read KMZ file: " + e.getMessage(),
-                    UserLayerException.ErrorType.INVALID_ZIP);
+            throw new FeatureParseException("Failed to read KMZ file: " + e.getMessage(),
+                    FeatureParseException.ErrorType.INVALID_ZIP);
         }
     }
 }

@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -23,7 +23,7 @@ import org.geotools.xsd.PullParser;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.referencing.FactoryException;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 import org.xml.sax.SAXException;
 
 import fi.nls.oskari.service.ServiceException;
@@ -75,8 +75,8 @@ public class GPXParser implements FeatureCollectionParser {
             // Return the empty FeatureCollection
             return parsed;
         } catch (Exception e) {
-            throw new UserLayerException("Failed to parse GPX: " + e.getMessage(),
-                    UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Failed to parse GPX: " + e.getMessage(),
+                    FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         }
     }
 

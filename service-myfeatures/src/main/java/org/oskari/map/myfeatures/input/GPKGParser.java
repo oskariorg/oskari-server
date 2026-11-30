@@ -1,4 +1,4 @@
-package org.oskari.map.userlayer.input;
+package org.oskari.map.myfeatures.input;
 
 import java.io.File;
 import java.io.Serializable;
@@ -10,7 +10,7 @@ import org.geotools.api.data.DataStoreFinder;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.map.userlayer.service.UserLayerException;
+
 
 import fi.nls.oskari.service.ServiceException;
 
@@ -46,14 +46,14 @@ public class GPKGParser implements FeatureCollectionParser {
                     return collection;
                 }
             }
-            throw new UserLayerException("Failed to parse GPKG: Could not find non-empty feature collection",
-                    UserLayerException.ErrorType.NO_FEATURES);
+            throw new FeatureParseException("Failed to parse GPKG: Could not find non-empty feature collection",
+                    FeatureParseException.ErrorType.NO_FEATURES);
         } catch (ServiceException e) {
-            // forward error on read: if in file UserLayerException. if in service ServiceException
+            // forward error on read: if in file FeatureParseException. if in service ServiceException
             throw e;
         } catch (Exception e) {
-            throw new UserLayerException("Failed to parse GPKG: " + e.getMessage(),
-                    UserLayerException.ErrorType.PARSER, UserLayerException.ErrorType.INVALID_FORMAT);
+            throw new FeatureParseException("Failed to parse GPKG: " + e.getMessage(),
+                    FeatureParseException.ErrorType.PARSER, FeatureParseException.ErrorType.INVALID_FORMAT);
         } finally {
             if (store != null) {
                 store.dispose();
