@@ -3,7 +3,7 @@
     "totalFeatures": 40938,
     "features": [{
         "type": "Feature",
-        "id": "vuser_layer_data.2970316",
+        "id": "features.2970316",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -16,7 +16,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.21",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48627129E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.381Z",
@@ -25,7 +25,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970317",
+        "id": "features.2970317",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -38,7 +38,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.22",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48627624E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.385Z",
@@ -47,7 +47,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970318",
+        "id": "features.2970318",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -60,7 +60,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.23",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48627625E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.388Z",
@@ -69,7 +69,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970319",
+        "id": "features.2970319",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -82,7 +82,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.24",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48628218E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.391Z",
@@ -91,7 +91,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970320",
+        "id": "features.2970320",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -104,7 +104,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.25",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48628217E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.394Z",
@@ -113,7 +113,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970321",
+        "id": "features.2970321",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -126,7 +126,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.26",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48628216E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.397Z",
@@ -135,7 +135,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970322",
+        "id": "features.2970322",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -148,7 +148,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.27",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.4859457E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.399Z",
@@ -157,7 +157,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970323",
+        "id": "features.2970323",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -170,7 +170,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.28",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48594568E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.402Z",
@@ -179,7 +179,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970324",
+        "id": "features.2970324",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -192,7 +192,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.29",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48592223E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.406Z",
@@ -201,7 +201,7 @@
         }
     }, {
         "type": "Feature",
-        "id": "vuser_layer_data.2970325",
+        "id": "features.2970325",
         "geometry": {
             "type": "MultiLineString",
             "coordinates": [
@@ -214,7 +214,7 @@
         "geometry_name": "geometry",
         "properties": {
             "uuid": "e1419f41-d092-44a2-a404-c15ee3520218",
-            "user_layer_id": 6217,
+            "layer_id": 6217,
             "feature_id": "Tilat5777033552889752525.30",
             "property_json": "{\"INTERPOLOI\":1,\"LAHDEAINEI\":\"0\",\"ID\":1.48592224E8,\"LAJI\":\"696\"}",
             "created": "2017-04-19T06:35:59.409Z",
