@@ -214,12 +214,6 @@ The one packaged without this is 2.15.1
 
             <dependency>
                 <groupId>org.oskari</groupId>
-                <artifactId>control-myplaces</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
                 <artifactId>control-rating</artifactId>
                 <version>${oskari.version}</version>
             </dependency>
@@ -348,12 +342,6 @@ The one packaged without this is 2.15.1
             <dependency>
                 <groupId>org.oskari</groupId>
                 <artifactId>control-routing</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
-                <artifactId>service-myplaces</artifactId>
                 <version>${oskari.version}</version>
             </dependency>
 
@@ -1179,7 +1167,6 @@ The one packaged without this is 2.15.1
         <module>service-users</module>
         <module>service-permissions</module>
         <module>service-map</module>
-        <module>service-myplaces</module>
         <module>service-rating</module>
         <module>service-admin</module>
         <module>service-capabilities</module>
@@ -1198,7 +1185,6 @@ The one packaged without this is 2.15.1
 
         <module>control-base</module>
         <module>control-example</module>
-        <module>control-myplaces</module>
         <module>control-rating</module>
         <module>control-admin</module>
         <module>content-resources</module>
