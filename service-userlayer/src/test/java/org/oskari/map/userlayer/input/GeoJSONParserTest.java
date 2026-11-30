@@ -25,7 +25,7 @@ public class GeoJSONParserTest {
 
     @Test
     public void testParse() throws ServiceException, URISyntaxException, NoSuchAuthorityCodeException, FactoryException {
-        File file = new File(GeoJSONParserTest.class.getResource("myplaces_export.json").toURI());
+        File file = new File(GeoJSONParserTest.class.getResource("geojson_export.json").toURI());
         CoordinateReferenceSystem sourceCRS = null; // Should auto detect based on Named CRS object
         CoordinateReferenceSystem targetCRS = CRS.decode("EPSG:3857");
 
@@ -52,7 +52,7 @@ public class GeoJSONParserTest {
 
     @Test
     public void testParseNoCrs() throws ServiceException, URISyntaxException, NoSuchAuthorityCodeException, FactoryException {
-        File file = new File(GeoJSONParserTest.class.getResource("myplaces_export_no_crs.json").toURI());
+        File file = new File(GeoJSONParserTest.class.getResource("geojson_export_no_crs.json").toURI());
         CoordinateReferenceSystem targetCRS = CRS.decode("EPSG:3067");
 
         GeoJSONParser parser = new GeoJSONParser();
