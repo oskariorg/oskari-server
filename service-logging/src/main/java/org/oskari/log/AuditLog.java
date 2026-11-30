@@ -25,7 +25,6 @@ public class AuditLog {
         MYPLACES_LAYER,
         MYFEATURES,
         MYFEATURES_LAYER,
-        USERLAYER,
         ANALYSIS,
         SYSTEM_VIEW,
         USER_VIEW,
