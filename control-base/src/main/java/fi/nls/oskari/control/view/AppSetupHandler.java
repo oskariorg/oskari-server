@@ -11,7 +11,6 @@ import fi.nls.oskari.log.Logger;
 import fi.nls.oskari.map.layer.OskariLayerService;
 import fi.nls.oskari.map.view.*;
 import fi.nls.oskari.map.view.util.ViewHelper;
-import fi.nls.oskari.myplaces.MyPlacesService;
 import fi.nls.oskari.util.ConversionHelper;
 import fi.nls.oskari.util.JSONHelper;
 import fi.nls.oskari.util.PropertyUtil;
@@ -77,10 +76,6 @@ public class AppSetupHandler extends RestActionHandler {
     private ViewService viewService = null;
     private BundleService bundleService = null;
     private PublishPermissionHelper permissionHelper = new PublishPermissionHelper();
-
-    public void setMyPlacesService(final MyPlacesService service) {
-        permissionHelper.setMyPlacesService(service);
-    }
 
     public void setUserLayerService(final UserLayerDbService service) {
         permissionHelper.setUserLayerService(service);
@@ -407,18 +402,6 @@ public class AppSetupHandler extends RestActionHandler {
         }
 
         return confMapOptions.optBoolean(KEY_CROSSHAIR);
-    }
-    private void handleMyplacesDrawLayer(final Bundle myplaces, final User user) throws ActionException {
-
-        if(myplaces == null) {
-            // nothing to handle, bundle not added
-            return;
-        }
-        final JSONObject config = myplaces.getConfigJSON();
-        final String drawLayerId = config.optString("layer");
-        permissionHelper.setupDrawPermission(drawLayerId, user);
-        // NOTE! allowing guests to draw features on the layer
-        JSONHelper.putValue(config, "allowGuest", true);
     }
 
     private JSONObject getPublisherInput(final String input) throws ActionException {

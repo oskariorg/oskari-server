@@ -144,7 +144,7 @@ public class DescribeLayerHandler extends RestActionHandler {
         return output;
     }
     private void setDetailsForWFS (LayerExtendedOutput output, OskariLayer layer, String lang) {
-        // UserDataLayers are handled in frontend by WFS plugin and embedded myplaces is using WFS type
+        // UserDataLayers are handled in frontend by WFS plugin and embedded UserLayer/MyFeatures are using WFS type
         // so LayerJSONFormatterUSERDATA gathers values from options and attributes in same way than this
         LayerCapabilitiesWFS caps = CapabilitiesService.fromJSON(layer.getCapabilities().toString(), layer.getType());
         WFSLayerAttributes attr = new WFSLayerAttributes(layer.getAttributes());
