@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Configure bundles that should be removed from appsetup for mobile clients.
  * Configure comma-separated bundle ids in oskari-ext.properties with:
- *  actionhandler.GetAppSetup.desktopOnly.bundles = publisher2, analyse, statsgrid, mydata, userguide, myplaces3, printout, myplacesimport, feedbackService, coordinatetransformation
+ *  actionhandler.GetAppSetup.desktopOnly.bundles = publisher2, analyse, statsgrid, mydata, userguide, myplaces3, printout, feedbackService, coordinatetransformation
  *  actionhandler.GetAppSetup.mobileOnly.bundles = mobileuserguide
  */
 @OskariViewModifier("mobile")
