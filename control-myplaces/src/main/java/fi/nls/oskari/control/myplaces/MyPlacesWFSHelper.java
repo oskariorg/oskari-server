@@ -20,13 +20,13 @@ import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.oskari.geojson.GeoJSONReader;
 import org.oskari.myplaces.service.mybatis.MyPlacesFeaturesServiceMybatisImpl;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Oskari
-public class MyPlacesWFSHelper extends UserLayerService {
+public class MyPlacesWFSHelper extends UserDataLayerService {
 
     private static final String PREFIX_MYPLACES = OskariLayer.TYPE_MYPLACES + "_";
 

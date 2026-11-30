@@ -12,7 +12,7 @@ import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.locationtech.jts.geom.Envelope;
 
-public abstract class UserLayerService extends OskariComponent {
+public abstract class UserDataLayerService extends OskariComponent {
 
     public abstract OskariLayer getOskariLayer(String layerId);
     public abstract boolean isUserContentLayer(String layerId);

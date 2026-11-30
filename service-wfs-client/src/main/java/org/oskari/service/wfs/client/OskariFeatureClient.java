@@ -11,7 +11,7 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.CRS;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import org.oskari.service.wfs3.CoordinateTransformer;
 
 import java.util.Objects;
@@ -44,7 +44,7 @@ public class OskariFeatureClient {
     }
 
     public SimpleFeatureCollection getFeatures(String id, OskariLayer layer, ReferencedEnvelope bbox,
-            CoordinateReferenceSystem targetCRS, Optional<UserLayerService> processor) {
+            CoordinateReferenceSystem targetCRS, Optional<UserDataLayerService> processor) {
         CoordinateReferenceSystem nativeCRS = getNativeCRS();
         boolean needsTransform = !CRS.equalsIgnoreMetadata(nativeCRS, targetCRS);
 
@@ -76,12 +76,12 @@ public class OskariFeatureClient {
 
     private SimpleFeatureCollection getFeaturesNoTransform(String id, OskariLayer layer,
             ReferencedEnvelope bbox, CoordinateReferenceSystem crs,
-            Optional<UserLayerService> processor) {
+            Optional<UserDataLayerService> processor) {
         if (processor.isPresent()) {
             try {
                 return processor.get().getFeatures(id, bbox);
             } catch (ServiceException e) {
-                throw new ServiceRuntimeException("Failed to get features for user layer", e);
+                throw new ServiceRuntimeException("Failed to get features for user content layer", e);
             }
         }
     

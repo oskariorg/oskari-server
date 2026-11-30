@@ -23,7 +23,7 @@ import org.oskari.print.request.PrintFormat;
 import org.oskari.print.request.PrintLayer;
 import org.oskari.print.request.PrintRequest;
 import org.oskari.print.request.PrintTile;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import org.oskari.service.wfs.client.OskariWFSClient;
 
 import javax.imageio.ImageIO;
@@ -305,7 +305,7 @@ public class GetPrintHandler extends AbstractWFSFeaturesHandler {
             throws ActionException {
         String layerId = requestedLayer.id;
 
-        Optional<UserLayerService> processor = getUserContentProsessor(layerId);
+        Optional<UserDataLayerService> processor = getUserContentProsessor(layerId);
         OskariLayer layer = findLayer(layerId, user, processor);
 
         int opacity = getOpacity(requestedLayer.opacity, layer.getOpacity());
