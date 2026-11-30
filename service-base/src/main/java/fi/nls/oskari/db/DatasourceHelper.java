@@ -60,7 +60,7 @@ public class DatasourceHelper {
     /**
      * Returns the configured datasource name matching module (db[.module].jndi.name)
      * from properties (or defaults to jdbc/OskariPool if not configured)
-     * @param prefix module name like myplaces, analysis etc null means "core" oskari
+     * @param prefix module name like userlayer, analysis etc null means "core" oskari
      * @return defaults to jdbc/OskariPool if not configured
      */
     public String getOskariDataSourceName(final String prefix) {
@@ -111,7 +111,7 @@ public class DatasourceHelper {
      * Check that we have a functioning datasource matching the module (prefix).
      * Creates the datasource using properties if it's not available on the context.
      * @param ctx
-     * @param prefix module like myplaces, analysis
+     * @param prefix module like userlayer, analysis
      * @return
      */
     public boolean checkDataSource(final Context ctx, final String prefix) {
@@ -133,7 +133,7 @@ public class DatasourceHelper {
 
     /**
      * Creates the datasource for the module (prefix)
-     * @param prefix for example myplaces, analysis
+     * @param prefix for example userlayer, analysis
      * @return
      */
     public DataSource createDataSource(final String prefix) {
