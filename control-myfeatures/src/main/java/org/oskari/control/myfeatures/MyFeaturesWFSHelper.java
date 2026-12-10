@@ -32,7 +32,7 @@ import org.oskari.domain.map.FeatureProperties;
 import org.oskari.domain.map.LayerExtendedOutput;
 import org.oskari.geojson.GeoJSONFeatureCollection;
 import org.oskari.map.myfeatures.service.MyFeaturesService;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -45,7 +45,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Oskari
-public final class MyFeaturesWFSHelper extends UserLayerService {
+public final class MyFeaturesWFSHelper extends UserDataLayerService {
 
     public static final String GEOM_PROP_NAME = "geom";
 

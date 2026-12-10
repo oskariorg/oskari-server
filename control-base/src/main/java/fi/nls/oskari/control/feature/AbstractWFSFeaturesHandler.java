@@ -8,7 +8,7 @@ import fi.nls.oskari.service.OskariComponentManager;
 
 import org.oskari.permissions.PermissionService;
 import org.oskari.service.user.LayerAccessHandler;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import org.oskari.service.util.ServiceFactory;
 import org.oskari.service.wfs.client.CachingOskariWFSClient;
 import org.oskari.service.wfs.client.OskariFeatureClient;
@@ -28,7 +28,7 @@ public abstract class AbstractWFSFeaturesHandler extends ActionHandler {
 
     protected OskariFeatureClient featureClient;
     protected PermissionHelper permissionHelper;
-    protected Collection<UserLayerService> userContentProcessors;
+    protected Collection<UserDataLayerService> userContentProcessors;
     protected Collection<LayerAccessHandler> layerAccessHandlers;
 
     protected void setPermissionHelper(PermissionHelper permissionHelper) {
@@ -45,7 +45,7 @@ public abstract class AbstractWFSFeaturesHandler extends ActionHandler {
                     ServiceFactory.getMapLayerService(),
                     OskariComponentManager.getComponentOfType(PermissionService.class));
         };
-        Map<String, UserLayerService> components = OskariComponentManager.getComponentsOfType(UserLayerService.class);
+        Map<String, UserDataLayerService> components = OskariComponentManager.getComponentsOfType(UserDataLayerService.class);
         this.userContentProcessors = components.values();
 
         Map<String, LayerAccessHandler> handlerComponents = OskariComponentManager.getComponentsOfType(LayerAccessHandler.class);
@@ -56,19 +56,19 @@ public abstract class AbstractWFSFeaturesHandler extends ActionHandler {
         return new CachingOskariWFSClient();
     }
 
-    protected Optional<UserLayerService> getUserContentProsessor(String layerId) {
+    protected Optional<UserDataLayerService> getUserContentProsessor(String layerId) {
         return userContentProcessors.stream()
                 .filter(proc -> proc.isUserContentLayer(layerId))
                 .findAny();
     }
 
-    protected OskariLayer findLayer(String id, User user, Optional<UserLayerService> processor) throws ActionException {
+    protected OskariLayer findLayer(String id, User user, Optional<UserDataLayerService> processor) throws ActionException {
         return processor.isPresent()
-                ? findUserLayer(id, user, processor.get())
+                ? findUserContentLayer(id, user, processor.get())
                 : findMapLayer(id, user);
     }
 
-    private OskariLayer findUserLayer(String id, User user, UserLayerService processor) throws ActionException {
+    private OskariLayer findUserContentLayer(String id, User user, UserDataLayerService processor) throws ActionException {
         if (!processor.hasViewPermission(id, user)) {
             throw new ActionDeniedException("User doesn't have permissions for requested layer");
         }

@@ -28,7 +28,7 @@ import org.oskari.capabilities.ogc.wmts.TileMatrixLink;
 import org.oskari.domain.map.FeatureProperties;
 import org.oskari.domain.map.LayerExtendedOutput;
 import org.oskari.permissions.PermissionService;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import org.oskari.user.User;
 
 import java.util.*;
@@ -46,7 +46,7 @@ public class DescribeLayerHandler extends RestActionHandler {
     private static final String ERR_INVALID_ID = "Invalid id";
 
     private PermissionHelper permissionHelper;
-    private Collection<UserLayerService> userContentProcessors;
+    private Collection<UserDataLayerService> userContentProcessors;
 
     private Set<String> preferredSRS;
     private static final Logger LOG = LogFactory.getLogger(DescribeLayerHandler.class);
@@ -64,7 +64,7 @@ public class DescribeLayerHandler extends RestActionHandler {
             throw new ServiceRuntimeException("Exception occurred while initializing map layer service", e);
         }
 
-        Map<String, UserLayerService> components = OskariComponentManager.getComponentsOfType(UserLayerService.class);
+        Map<String, UserDataLayerService> components = OskariComponentManager.getComponentsOfType(UserDataLayerService.class);
         this.userContentProcessors = components.values();
     }
 
@@ -87,9 +87,9 @@ public class DescribeLayerHandler extends RestActionHandler {
 
         LayerExtendedOutput output = null;
 
-        Optional<UserLayerService> processorOpt = getUserContentProsessor(layerId);
+        Optional<UserDataLayerService> processorOpt = getUserContentProsessor(layerId);
         if (processorOpt.isPresent()) {
-            UserLayerService proc = processorOpt.get();
+            UserDataLayerService proc = processorOpt.get();
             if (!proc.hasViewPermission(layerId, user)) {
                 throw new ActionDeniedException("User doesn't have permissions for requested layer");
             }
@@ -102,7 +102,7 @@ public class DescribeLayerHandler extends RestActionHandler {
         ResponseHelper.writeJsonResponse(params, output);
     }
 
-    private Optional<UserLayerService> getUserContentProsessor(String layerId) {
+    private Optional<UserDataLayerService> getUserContentProsessor(String layerId) {
         return userContentProcessors.stream()
                 .filter(proc -> proc.isUserContentLayer(layerId))
                 .findAny();

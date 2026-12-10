@@ -412,18 +412,6 @@ The one packaged without this is 2.15.1
 
             <dependency>
                 <groupId>org.oskari</groupId>
-                <artifactId>control-userlayer</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
-                <artifactId>service-userlayer</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
                 <artifactId>control-myfeatures</artifactId>
                 <version>${oskari.version}</version>
             </dependency>
@@ -1227,8 +1215,6 @@ The one packaged without this is 2.15.1
         <module>service-wcs</module>
         <module>oskari-utils</module>
 
-        <module>control-userlayer</module>
-        <module>service-userlayer</module>
 
         <module>control-myfeatures</module>
         <module>service-myfeatures</module>

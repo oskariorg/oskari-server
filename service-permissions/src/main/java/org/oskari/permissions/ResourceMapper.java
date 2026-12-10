@@ -3,7 +3,6 @@ package org.oskari.permissions;
 import java.util.List;
 import java.util.Set;
 
-import fi.nls.oskari.domain.map.userlayer.UserLayerData;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Many;
