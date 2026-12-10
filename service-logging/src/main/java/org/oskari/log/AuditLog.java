@@ -12,7 +12,7 @@ import java.util.Map;
 
 // AuditLog.user("127.0.0.1", "me@my.com")
 //  .withParam("id", 123)
-//  .deleted(AuditLog.ResourceType.MYPLACES)
+//  .deleted(AuditLog.ResourceType.MYFEATURES)
 public class AuditLog {
 
     public enum ResourceType {
@@ -21,8 +21,6 @@ public class AuditLog {
         MAPLAYER_GROUP,
         MAPLAYER_PERMISSION,
         DATAPROVIDER,
-        MYPLACES,
-        MYPLACES_LAYER,
         MYFEATURES,
         MYFEATURES_LAYER,
         USERLAYER,

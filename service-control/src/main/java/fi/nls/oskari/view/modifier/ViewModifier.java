@@ -17,7 +17,6 @@ public abstract class ViewModifier {
     public static final String KEY_STATE = "state";
     
     public static final String BUNDLE_MAPFULL = "mapfull";
-    public static final String BUNDLE_MYPLACES3 = "myplaces3";
     public static final String BUNDLE_INFOBOX = "infobox";
     public static final String BUNDLE_POSTPROCESSOR = "postprocessor";
     public static final String BUNDLE_ADMINLAYERSELECTOR = "admin-layerselector";
@@ -27,7 +26,6 @@ public abstract class ViewModifier {
     public static final String BUNDLE_FEATUREDATA = "featuredata";
     public static final String BUNDLE_ANALYSE = "analyse";
     public static final String BUNDLE_DIVMANAZER = "divmanazer";
-    public static final String BUNDLE_MYPLACESIMPORT = "myplacesimport";
     public static final String BUNDLE_COORDINATETOOL = "coordinatetool";
     public static final String BUNDLE_PUBLISHEDGRID = "publishedgrid";
     public static final String BUNDLE_STATSGRID = "statsgrid";

@@ -10,8 +10,6 @@ import fi.nls.oskari.map.view.AppSetupServiceMybatisImpl;
 import fi.nls.oskari.map.view.BundleService;
 import fi.nls.oskari.map.view.BundleServiceMybatisImpl;
 import fi.nls.oskari.map.view.ViewService;
-import fi.nls.oskari.myplaces.MyPlacesService;
-import fi.nls.oskari.myplaces.MyPlacesServiceMybatisImpl;
 import fi.nls.oskari.service.UserService;
 import fi.nls.oskari.util.JSONHelper;
 import fi.nls.oskari.util.PropertyUtil;
@@ -48,7 +46,6 @@ public class AppSetupHandlerTest extends JSONActionRouteTest {
 	
     private AppSetupHandler handler = null;
     private ViewService viewService = null;
-    private MyPlacesService myPlaceService = null;
     private PermissionService permissionsService = null;
     private UserService userService = null;
     private BundleService bundleService = null;
@@ -70,14 +67,12 @@ public class AppSetupHandlerTest extends JSONActionRouteTest {
     	// mock services for testing
         handler = new AppSetupHandler();
     	mockViewService();
-        myPlaceService = mock(MyPlacesServiceMybatisImpl.class);
         permissionsService = mock(PermissionServiceMybatisImpl.class);
         mockBundleService();
         mockUserService();
 
         // set mocked services
         handler.setViewService(viewService);
-        handler.setMyPlacesService(myPlaceService);
         handler.setUserLayerService(mock(UserLayerDbService.class));
         handler.setPermissionsService(permissionsService);
         handler.setBundleService(bundleService);

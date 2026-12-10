@@ -70,7 +70,7 @@ public class GetWFSFeaturesHandler extends AbstractWFSFeaturesHandler {
             OutputStreamWriter writer = new OutputStreamWriter(baos, StandardCharsets.UTF_8);
             int decimals = GeoJSONUtil.getNumDecimals(ProjectionHelper.isUnitDegrees(targetCRS));
             new FeatureJSON(new GeometryJSON(decimals)).writeFeatureCollection(fc, writer);
-            // Oskari-specific layers (userlayer/myplaces/myfeatures) don't apply maxFeatures limit
+            // Oskari-specific layers (userlayer/myfeatures) don't apply maxFeatures limit
             int maxFeatures = contentProcessor.isPresent()
                 ? Integer.MAX_VALUE
                 : OskariWFSClient.getMaxFeatures(layer);
