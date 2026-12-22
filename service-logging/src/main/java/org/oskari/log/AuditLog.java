@@ -23,7 +23,6 @@ public class AuditLog {
         DATAPROVIDER,
         MYFEATURES,
         MYFEATURES_LAYER,
-        USERLAYER,
         ANALYSIS,
         SYSTEM_VIEW,
         USER_VIEW,

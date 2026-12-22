@@ -5,7 +5,6 @@ import fi.nls.oskari.control.ActionParamsException;
 import org.oskari.user.User;
 import fi.nls.oskari.domain.map.OskariLayer;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesLayer;
-import fi.nls.oskari.domain.map.userlayer.UserLayer;
 import fi.nls.oskari.log.LogFactory;
 import fi.nls.oskari.log.Logger;
 import fi.nls.oskari.map.layer.OskariLayerService;
@@ -15,7 +14,6 @@ import fi.nls.oskari.util.ConversionHelper;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.oskari.map.myfeatures.service.MyFeaturesService;
-import org.oskari.map.userlayer.service.UserLayerDbService;
 import org.oskari.permissions.PermissionService;
 import org.oskari.permissions.model.*;
 import org.oskari.service.util.ServiceFactory;
@@ -30,19 +28,13 @@ public class PublishPermissionHelper {
 
     private static final Logger LOG = LogFactory.getLogger(PublishPermissionHelper.class);
 
-    private UserLayerDbService userLayerService = null;
     private MyFeaturesService myFeaturesService = null;
     private OskariLayerService layerService = null;
     private PermissionService permissionsService = null;
 
-    private static final String PREFIX_USERLAYER = "userlayer_";
     private static final String PREFIX_MYFEATURES = "myf_";
 
     public void init() {
-        if (userLayerService == null) {
-            setUserLayerService(OskariComponentManager.getComponentOfType(UserLayerDbService.class));
-        }
-
         if (myFeaturesService == null) {
             setMyFeaturesService(OskariComponentManager.getComponentOfType(MyFeaturesService.class));
         }
@@ -54,10 +46,6 @@ public class PublishPermissionHelper {
         if (layerService == null) {
             setOskariLayerService(ServiceFactory.getMapLayerService());
         }
-    }
-
-    public void setUserLayerService(final UserLayerDbService service) {
-        userLayerService = service;
     }
 
     public void setMyFeaturesService(final MyFeaturesService service) {
@@ -82,12 +70,7 @@ public class PublishPermissionHelper {
             for (int i = 0; i < selectedLayers.length(); ++i) {
                 JSONObject layer = selectedLayers.getJSONObject(i);
                 final String layerId = layer.optString("id");
-                if (layerId.startsWith(PREFIX_USERLAYER)) {
-                    // check publish rights for user layer
-                    if (hasRightToPublishUserLayer(layerId, user)) {
-                        filteredList.put(layer);
-                    }
-                } else if (layerId.startsWith(PREFIX_MYFEATURES)) {
+                if (layerId.startsWith(PREFIX_MYFEATURES)) {
                     if (hasRightToPublishMyFeaturesLayer(layerId, user)) {
                         filteredList.put(layer);
                     }
@@ -101,21 +84,6 @@ public class PublishPermissionHelper {
         }
         LOG.debug("Filtered layers:", filteredList);
         return filteredList;
-    }
-
-    private boolean hasRightToPublishUserLayer(final String layerId, final User user) {
-        final long id = ConversionHelper.getLong(layerId.substring(PREFIX_USERLAYER.length()), -1);
-        if (id == -1) {
-            LOG.warn("Error parsing layerId:", layerId);
-            return false;
-        }
-        final UserLayer userLayer = userLayerService.getUserLayerById(id);
-        if (userLayer.isOwnedBy(user.getUuid())) {
-            userLayerService.updatePublisherName(id, user.getUuid(), user.getScreenname());
-            return true;
-        } else {
-            return false;
-        }
     }
 
     private boolean hasRightToPublishMyFeaturesLayer(final String layerId, final User user) {

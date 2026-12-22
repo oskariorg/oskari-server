@@ -9,7 +9,6 @@ import org.oskari.util.ObjectMapperProvider;
 import fi.nls.oskari.domain.map.OskariLayer;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesLayer;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesLayerInfo;
-import fi.nls.oskari.domain.map.userlayer.UserLayer;
 import fi.nls.oskari.domain.map.view.ViewTypes;
 import fi.nls.oskari.log.LogFactory;
 import fi.nls.oskari.log.Logger;
@@ -27,8 +26,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 import org.oskari.map.myfeatures.service.MyFeaturesService;
-import org.oskari.map.userlayer.service.UserLayerDataService;
-import org.oskari.map.userlayer.service.UserLayerDbService;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -69,7 +66,6 @@ public class MapfullHandler extends BundleHandler {
     private static final String TERRAIN_TOKEN = PropertyUtil.getOptional("oskari.map.terrain.token");
     private static final String TERRAIN_URL = PropertyUtil.getOptional("oskari.map.terrain.url");
 
-    private static final String PREFIX_USERLAYERS = "userlayer_";
     private static final String PREFIX_MYFEATURES = "myf_";
 
     private static final String PLUGIN_LAYERSELECTION = "Oskari.mapframework.bundle.mapmodule.plugin.LayerSelectionPlugin";
@@ -78,7 +74,6 @@ public class MapfullHandler extends BundleHandler {
 
     public static final String EPSG_PROJ4_FORMATS = "epsg_proj4_formats.json";
 
-    private static UserLayerDbService userLayerService;
     private static MyFeaturesService myFeaturesService;
     private static OskariLayerService mapLayerService;
 
@@ -87,7 +82,6 @@ public class MapfullHandler extends BundleHandler {
 
 
     public void init() {
-        userLayerService = OskariComponentManager.getComponentOfType(UserLayerDbService.class);
         myFeaturesService = OskariComponentManager.getComponentOfType(MyFeaturesService.class);
         mapLayerService = OskariComponentManager.getComponentOfType(OskariLayerService.class);
         epsgInit();
@@ -239,7 +233,6 @@ public class MapfullHandler extends BundleHandler {
 
         // Create a list of layer ids
         final List<Integer> layerIdList = new ArrayList<>();
-        final List<Long> publishedUserLayers = new ArrayList<>();
         final List<UUID> publishedMyFeatures = new ArrayList<>();
 
         for (int i = 0; i < layersArray.length(); i++) {
@@ -250,16 +243,7 @@ public class MapfullHandler extends BundleHandler {
                 if (layerId == null || layerIdList.contains(layerId)) {
                     continue;
                 }
-                // special handling for userlayer layers
-                if (layerId.startsWith(PREFIX_USERLAYERS)) {
-                    final long userLayerId = ConversionHelper
-                            .getLong(layerId.substring(PREFIX_USERLAYERS.length()), -1);
-                    if (userLayerId != -1) {
-                        publishedUserLayers.add(userLayerId);
-                    } else {
-                        LOGGER.warn("Found user layer in selected. Error parsing id with prefixed id: ", layerId);
-                    }
-                } else if (layerId.startsWith(PREFIX_MYFEATURES)) {
+                if (layerId.startsWith(PREFIX_MYFEATURES)) {
                     try {
                         UUID myFeaturesLayerId = MyFeaturesLayer.parseLayerId(layerId).get();
                         publishedMyFeatures.add(myFeaturesLayerId);
@@ -304,40 +288,8 @@ public class MapfullHandler extends BundleHandler {
 
         // construct layers JSON
         final JSONArray prefetch = getLayersArray(struct);
-        appendUserLayers(prefetch, publishedUserLayers, user, viewID, lang, bundleIds, mapSRS);
         appendMyFeaturesLayers(prefetch, publishedMyFeatures, user, viewID, lang, bundleIds, mapSRS);
         return prefetch;
-    }
-
-    private static void appendUserLayers(final JSONArray layerList,
-                                         final List<Long> publishedUserLayers,
-                                         final User user,
-                                         final long viewID,
-                                         final String lang,
-                                         final Set<String> bundleIds,
-                                         final String mapSrs) {
-        if (!DatasourceHelper.isModuleEnabled("userlayer")) {
-            return;
-        }
-        for (Long id : publishedUserLayers) {
-            final UserLayer userLayer = userLayerService.getUserLayerById(id);
-
-            if (userLayer == null) {
-                LOGGER.warn("Unable to find published user layer with id", id);
-                continue;
-            }
-
-            if (!userLayer.isPublished() && !userLayer.isOwnedBy(user.getUuid())) {
-                LOGGER.info("Found user layer in selected that is no longer published. ViewID:",
-                        viewID, "User layer id:", userLayer.getId());
-                // no longer published -> skip if isn't current users layer
-                continue;
-            }
-            final JSONObject json = UserLayerDataService.parseUserLayer2JSON(userLayer, mapSrs, lang);
-            if (json != null) {
-                layerList.put(json);
-            }
-        }
     }
 
     private static void appendMyFeaturesLayers(

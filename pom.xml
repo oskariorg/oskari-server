@@ -94,7 +94,7 @@ The one packaged without this is 2.15.1
         <jackson-annotations.version>2.22</jackson-annotations.version>
         <fi.mml.nameregister.version>1.0</fi.mml.nameregister.version>
 
-        <tomcat.version>10.1.60</tomcat.version>
+        <tomcat.version>10.1.62</tomcat.version>
         <mybatis.version>3.5.19</mybatis.version>
         <!-- Version 12 of Flywaydb uses Jackson 3.x -->
         <flyway.version>11.20.3</flyway.version>
@@ -395,18 +395,6 @@ The one packaged without this is 2.15.1
             <dependency>
                 <groupId>org.oskari</groupId>
                 <artifactId>gt-geojson</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
-                <artifactId>control-userlayer</artifactId>
-                <version>${oskari.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.oskari</groupId>
-                <artifactId>service-userlayer</artifactId>
                 <version>${oskari.version}</version>
             </dependency>
 
@@ -1213,8 +1201,6 @@ The one packaged without this is 2.15.1
         <module>service-wcs</module>
         <module>oskari-utils</module>
 
-        <module>control-userlayer</module>
-        <module>service-userlayer</module>
 
         <module>control-myfeatures</module>
         <module>service-myfeatures</module>
