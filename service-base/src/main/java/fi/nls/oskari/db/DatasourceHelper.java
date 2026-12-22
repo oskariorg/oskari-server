@@ -155,8 +155,8 @@ public class DatasourceHelper {
         config.setMaximumPoolSize(10);
         // config.addDataSourceProperty( "ApplicationName" , "should we provide one here or let users set this as part of the url?" );
 
-        // Setting this statement cache is crucial for queries using postgis geometries like on userlayers with
-        // WHERE user_layer_id = #{layerId} AND  geometry && ST_MAKEENVELOPE(#{minX}, #{minY}, #{maxX}, #{maxY}, #{srid})
+        // Setting this statement cache is crucial for queries using postgis geometries like on user content layers with
+        // WHERE layer_id = #{layerId} AND  geometry && ST_MAKEENVELOPE(#{minX}, #{minY}, #{maxX}, #{maxY}, #{srid})
         // Otherwise calling the query repeatedly the performance crashes from 50ms to around 4 seconds or so
         // https://stackoverflow.com/questions/64465108/spring-boot-jdbctemplate-disable-statement-cache
         config.addDataSourceProperty( "preparedStatementCacheQueries" , "0" );

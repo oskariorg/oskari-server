@@ -26,8 +26,8 @@ import org.json.JSONObject;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.oskari.map.myfeatures.service.MyFeaturesService;
-import org.oskari.map.userlayer.input.FeatureCollectionParsers;
-import org.oskari.map.userlayer.input.SHPParser;
+import org.oskari.map.myfeatures.input.FeatureCollectionParsers;
+import org.oskari.map.myfeatures.input.SHPParser;
 
 import fi.nls.oskari.control.ActionParameters;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesFeature;

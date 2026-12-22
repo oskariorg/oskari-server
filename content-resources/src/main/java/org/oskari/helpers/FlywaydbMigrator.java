@@ -90,7 +90,7 @@ public class FlywaydbMigrator {
         if (moduleName == null) {
             return getCoreMigration(datasource);
         }
-        // myplaces/userlayer or application module (use the same baseline as with 1.x Oskari)
+        // myplaces or application module (use the same baseline as with 1.x Oskari)
         Flyway flyway = Flyway.configure()
                 // By default, Flyway has this as false, which will skip migrations with invalid naming.
                 // When set to true, flyway will fail the migration, and log the invalid filenames

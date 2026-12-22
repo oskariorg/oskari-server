@@ -24,9 +24,9 @@ import fi.nls.oskari.control.*;
 
 import org.oskari.log.AuditLog;
 import org.oskari.map.myfeatures.service.MyFeaturesService;
-import org.oskari.map.userlayer.input.FeatureCollectionParser;
-import org.oskari.map.userlayer.input.FeatureCollectionParsers;
-import org.oskari.map.userlayer.service.UserLayerException;
+import org.oskari.map.myfeatures.input.FeatureCollectionParser;
+import org.oskari.map.myfeatures.input.FeatureCollectionParsers;
+import org.oskari.map.myfeatures.input.FeatureParseException;
 import org.oskari.util.ObjectMapperProvider;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -76,7 +76,7 @@ import fi.nls.oskari.util.ResponseHelper;
  * - SHP (.shp with sidecar .dbf, .prj, .cpg files)
  * - MIF (.mif with sidecar .mid file)
  *
- * @see org.oskari.map.userlayer.input.FeatureCollectionParsers
+ * @see org.oskari.map.myfeatures.input.FeatureCollectionParsers
  *
  * For some of the file formats (GPX, KML) the coordinate reference system is fixed
  * (both use EPSG:4326,lon,lat coordinates). For MIF and SHP we try to detect the coordinate
@@ -280,7 +280,7 @@ public class ImportMyFeaturesHandler extends RestActionHandler {
             int numEntries = 0;
             while ((ze = zis.getNextEntry()) != null) {
                 if (++numEntries > MAX_FILES_IN_ZIP) {
-                    // safeguard against evil zip files, userlayers shouldn't have this many files in any case
+                    // safeguard against evil zip files, imports shouldn't have this many files in any case
                     throw new ImportMyFeaturesException("Zip: " + zipFile.getName() + " contains too many files", ImportMyFeaturesException.ErrorType.MULTI_FILES);
                 }
                 String name = checkValidFileName(ze, extensions, ignored);
@@ -393,7 +393,7 @@ public class ImportMyFeaturesHandler extends RestActionHandler {
             }
             parser = getParser(mainFile);
             return parser.parse(mainFile, sourceCRS, targetCRS);
-        } catch (UserLayerException e) {
+        } catch (FeatureParseException e) {
             ImportMyFeaturesException ex = new ImportMyFeaturesException(e);
             if (parser != null) {
                 ex.addContent(ImportMyFeaturesException.InfoType.PARSER, parser.getSuffix().toLowerCase());
@@ -426,7 +426,7 @@ public class ImportMyFeaturesHandler extends RestActionHandler {
             File mainFile = unZip(zipFile, cs, validFiles, dir);
             parser = getParser(mainFile);
             return parser.parse(mainFile, sourceCRS, targetCRS);
-        } catch (UserLayerException e) {
+        } catch (FeatureParseException e) {
             ImportMyFeaturesException ex = new ImportMyFeaturesException(e);
             if (parser != null) {
                 ex.addContent(ImportMyFeaturesException.InfoType.PARSER, parser.getSuffix().toLowerCase());

@@ -28,7 +28,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.oskari.map.userlayer.service.UserLayerDbService;
 import org.oskari.permissions.PermissionService;
 import org.oskari.permissions.PermissionServiceMybatisImpl;
 
@@ -78,7 +77,6 @@ public class AppSetupHandlerTest extends JSONActionRouteTest {
         // set mocked services
         handler.setViewService(viewService);
         handler.setMyPlacesService(myPlaceService);
-        handler.setUserLayerService(mock(UserLayerDbService.class));
         handler.setPermissionsService(permissionsService);
         handler.setBundleService(bundleService);
 

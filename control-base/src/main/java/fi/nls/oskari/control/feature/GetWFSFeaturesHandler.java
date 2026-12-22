@@ -13,7 +13,7 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.CRS;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.oskari.geojson.GeoJSONUtil;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import org.oskari.service.wfs.client.OskariWFSClient;
 
 import fi.nls.oskari.annotation.OskariActionRoute;
@@ -45,7 +45,7 @@ public class GetWFSFeaturesHandler extends AbstractWFSFeaturesHandler {
         String id = params.getRequiredParam(ActionConstants.PARAM_ID);
         String bboxStr = params.getRequiredParam(PARAM_BBOX);
 
-        Optional<UserLayerService> contentProcessor = getUserContentProsessor(id);
+        Optional<UserDataLayerService> contentProcessor = getUserContentProsessor(id);
         OskariLayer layer = findLayer(id, params.getUser(), contentProcessor);
 
         String targetSRS = params.getHttpParam(ActionConstants.PARAM_SRS, "EPSG:3857");
@@ -70,7 +70,7 @@ public class GetWFSFeaturesHandler extends AbstractWFSFeaturesHandler {
             OutputStreamWriter writer = new OutputStreamWriter(baos, StandardCharsets.UTF_8);
             int decimals = GeoJSONUtil.getNumDecimals(ProjectionHelper.isUnitDegrees(targetCRS));
             new FeatureJSON(new GeometryJSON(decimals)).writeFeatureCollection(fc, writer);
-            // Oskari-specific layers (userlayer/myplaces/myfeatures) don't apply maxFeatures limit
+            // Oskari-specific layers (myplaces/myfeatures) don't apply maxFeatures limit
             int maxFeatures = contentProcessor.isPresent()
                 ? Integer.MAX_VALUE
                 : OskariWFSClient.getMaxFeatures(layer);
@@ -108,7 +108,7 @@ public class GetWFSFeaturesHandler extends AbstractWFSFeaturesHandler {
     }
 
     private SimpleFeatureCollection getFeatures(String id, OskariLayer layer, ReferencedEnvelope bbox,
-            CoordinateReferenceSystem targetCRS, Optional<UserLayerService> contentProcessor) throws ActionException {
+            CoordinateReferenceSystem targetCRS, Optional<UserDataLayerService> contentProcessor) throws ActionException {
         try {
             return featureClient.getFeatures(id, layer, bbox, targetCRS, contentProcessor);
         } catch (ServiceRuntimeException e) {

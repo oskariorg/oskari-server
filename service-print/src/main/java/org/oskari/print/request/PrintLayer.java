@@ -6,7 +6,7 @@ import fi.nls.oskari.domain.map.style.VectorStyle;
 import fi.nls.oskari.map.style.VectorStyleService;
 import fi.nls.oskari.service.OskariComponentManager;
 import org.json.JSONObject;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 import fi.nls.oskari.domain.map.OskariLayer;
 
 public class PrintLayer {
@@ -20,7 +20,7 @@ public class PrintLayer {
     private OskariLayer oskariLayer;
     private String style;
     private int opacity;
-    private Optional<UserLayerService> processor;
+    private Optional<UserDataLayerService> processor;
     private PrintTile[] tiles;
     private JSONObject customStyle;
 
@@ -100,11 +100,11 @@ public class PrintLayer {
         this.tiles = tiles;
     }
 
-    public Optional<UserLayerService> getProcessor() {
+    public Optional<UserDataLayerService> getProcessor() {
         return processor == null ? Optional.empty() : processor;
     }
 
-    public void setProcessor(Optional<UserLayerService> processor) {
+    public void setProcessor(Optional<UserDataLayerService> processor) {
         this.processor = processor;
     }
 

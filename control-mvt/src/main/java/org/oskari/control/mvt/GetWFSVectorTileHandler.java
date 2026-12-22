@@ -20,7 +20,7 @@ import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.oskari.service.mvt.SimpleFeaturesMVTEncoder;
 import org.oskari.service.mvt.TileCoord;
 import org.oskari.service.mvt.WFSTileGrid;
-import org.oskari.service.user.UserLayerService;
+import org.oskari.service.user.UserDataLayerService;
 
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
@@ -105,7 +105,7 @@ public class GetWFSVectorTileHandler extends AbstractWFSFeaturesHandler {
         final int x = params.getRequiredParamInt(PARAM_X);
         final int y = params.getRequiredParamInt(PARAM_Y);
 
-        final Optional<UserLayerService> contentProcessor = getUserContentProsessor(id);
+        final Optional<UserDataLayerService> contentProcessor = getUserContentProsessor(id);
         final OskariLayer layer = findLayer(id, params.getUser(), contentProcessor);
 
         final WFSTileGrid gridFromProps = tileGridProperties.getTileGrid(srs.toUpperCase());
@@ -216,10 +216,10 @@ public class GetWFSVectorTileHandler extends AbstractWFSFeaturesHandler {
      */
     private TileResult createTile(String id, OskariLayer layer, CoordinateReferenceSystem crs,
             WFSTileGrid grid, int targetZ, int z, int x, int y,
-            Optional<UserLayerService> contentProcessor) {
+            Optional<UserDataLayerService> contentProcessor) {
         List<TileCoord> tilesToLoad = getTilesToLoad(targetZ, z, x, y);
 
-        // Oskari-specific layers (userlayer/myplaces/myfeatures) don't apply maxFeatures limit
+        // Oskari-specific layers (myplaces/myfeatures) don't apply maxFeatures limit
         int maxFeatures = contentProcessor.isPresent() ? Integer.MAX_VALUE : OskariWFSClient.getMaxFeatures(layer);
         boolean hasMore = false;
         DefaultFeatureCollection sfc = new DefaultFeatureCollection();
@@ -296,7 +296,7 @@ public class GetWFSVectorTileHandler extends AbstractWFSFeaturesHandler {
 
     private SimpleFeatureCollection getFeatures(String id, OskariLayer layer,
             CoordinateReferenceSystem crs, WFSTileGrid grid, TileCoord tile,
-            Optional<UserLayerService> processor) {
+            Optional<UserDataLayerService> processor) {
         double[] box = grid.getTileExtent(tile);
         Envelope envelope = new Envelope(box[0], box[2], box[1], box[3]);
         ReferencedEnvelope bbox = new ReferencedEnvelope(envelope, crs);

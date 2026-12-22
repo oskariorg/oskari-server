@@ -5,7 +5,7 @@ import java.util.Set;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.oskari.map.userlayer.service.UserLayerException;
+import org.oskari.map.myfeatures.input.FeatureParseException;
 
 import fi.nls.oskari.service.ServiceException;
 import fi.nls.oskari.util.JSONHelper;
@@ -20,7 +20,7 @@ public class ImportMyFeaturesException extends ServiceException {
         super(message, e);
     }
 
-    public ImportMyFeaturesException(UserLayerException e) {
+    public ImportMyFeaturesException(FeatureParseException e) {
         super(e.getMessage());
         this.options = e.getOptions();
     }

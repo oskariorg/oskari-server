@@ -210,31 +210,4 @@ public class UserDataLayerPopulator {
 
         return baseLayer.getId();
     }
-
-    public static int setupUserLayer(final String srs) {
-        final String name = NAMESPACE + ":vuser_layer_data";
-        OskariLayer baseLayer = LayerHelper.getLayerWithName(name);
-        boolean doInsert = baseLayer == null;
-        if (doInsert) {
-            baseLayer = new OskariLayer();
-            baseLayer.setType(OskariLayer.TYPE_WFS);
-            baseLayer.setVersion("1.1.0");
-            baseLayer.setName(name);
-            baseLayer.setInternal(true);
-            baseLayer.setLocale(JSONHelper.createJSONObject("{ fi:{name:\"Omat aineistot\"},sv:{name:\"User layers\"},en:{name:\"User layers\"}}"));
-            baseLayer.setOpacity(80);
-            baseLayer.setAttributes(createUserContentAttributes());
-        }
-        // setup data producer/layergroup since original doesn't have one
-        baseLayer.addDataprovider(LayerHelper.getDataprovider());
-        baseLayer.setSrs_name(srs);
-        if (!doInsert) {
-            LayerHelper.update(baseLayer);
-            return baseLayer.getId();
-        }
-        // insert
-        LayerHelper.insert(baseLayer);
-
-        return baseLayer.getId();
-    }
 }

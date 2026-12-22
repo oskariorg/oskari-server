@@ -57,10 +57,6 @@
         </dependency>
         <dependency>
             <groupId>org.oskari</groupId>
-            <artifactId>service-userlayer</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.oskari</groupId>
             <artifactId>service-myfeatures</artifactId>
         </dependency>
         <dependency>

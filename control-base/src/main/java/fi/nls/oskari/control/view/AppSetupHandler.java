@@ -21,7 +21,6 @@ import fi.nls.oskari.view.modifier.ViewModifier;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.oskari.map.userlayer.service.UserLayerDbService;
 import org.oskari.permissions.PermissionService;
 
 import java.time.OffsetDateTime;
@@ -81,11 +80,6 @@ public class AppSetupHandler extends RestActionHandler {
     public void setMyPlacesService(final MyPlacesService service) {
         permissionHelper.setMyPlacesService(service);
     }
-
-    public void setUserLayerService(final UserLayerDbService service) {
-        permissionHelper.setUserLayerService(service);
-    }
-
 
     public void setPermissionsService(final PermissionService service) {
         permissionHelper.setPermissionsService(service);
