@@ -78,12 +78,10 @@ public class SpringConfig implements WebMvcConfigurer, ServletContextAware, Appl
 
     @Bean(name = "localeResolver")
     public LocaleResolver localeResolver() {
-        ValidatingCookieLocaleResolver resolver = new ValidatingCookieLocaleResolver();
+        ValidatingCookieLocaleResolver resolver = new ValidatingCookieLocaleResolver("oskari.language");
         resolver.setDefaultLocale(new Locale(PropertyUtil.getDefaultLanguage()));
         resolver.setSupportedLocales(PropertyUtil.getSupportedLocales());
         resolver.setSupportedLanguages(PropertyUtil.getSupportedLanguages());
-        resolver.setCookieName("oskari.language");
-        resolver.setCookieMaxAge(-1);
         resolver.setCookiePath(servletContext.getContextPath());
 
         return resolver;

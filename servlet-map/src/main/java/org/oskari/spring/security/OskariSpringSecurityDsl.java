@@ -19,7 +19,7 @@ public class OskariSpringSecurityDsl extends AbstractHttpConfigurer<OskariSpring
     private String logoutSuccessUrl = "/";
 
     @Override
-    public void init(HttpSecurity http) throws Exception {
+    public void init(HttpSecurity http) {
         // any method that adds another configurer
         // must be done in the init method
 
@@ -42,7 +42,7 @@ public class OskariSpringSecurityDsl extends AbstractHttpConfigurer<OskariSpring
         return new OskariSpringSecurityDsl();
     }
     @Override
-    public void configure(HttpSecurity http) throws Exception {
+    public void configure(HttpSecurity http) {
 
         if (loginFilter != null) {
             http.addFilterBefore(loginFilter, UsernamePasswordAuthenticationFilter.class);
@@ -93,10 +93,10 @@ public class OskariSpringSecurityDsl extends AbstractHttpConfigurer<OskariSpring
         return this;
     }
 
-    public void configLogout(HttpSecurity http) throws Exception {
+    public void configLogout(HttpSecurity http) {
         configLogout(http, logoutUrl, logoutSuccessUrl);
     }
-    public static void configLogout(HttpSecurity http, String pLogoutUrl, String pLogoutSuccessUrl) throws Exception {
+    public static void configLogout(HttpSecurity http, String pLogoutUrl, String pLogoutSuccessUrl) {
         http.logout(logout -> logout
                 .logoutUrl(pLogoutUrl)
                 .deleteCookies("oskaristate", "JSESSIONID", "CSRF-TOKEN")
@@ -105,26 +105,26 @@ public class OskariSpringSecurityDsl extends AbstractHttpConfigurer<OskariSpring
         );
     }
 
-    public static void disableFrameOptions(HttpSecurity http) throws Exception {
+    public static void disableFrameOptions(HttpSecurity http) {
         // we need to disable frame options or embedding maps doesn't work
         http.headers(headers ->
                 // Disable frame options and CSRF for embedded maps
                 headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
     }
 
-    public static void disableCSRF(HttpSecurity http) throws Exception {
+    public static void disableCSRF(HttpSecurity http) {
         // 3rd party cookie blockers don't really work with cookie based CSRF protection on embedded maps.
         // Configure nginx/httpd to attach SameSite-flag to cookies instead.
         http.csrf(AbstractHttpConfigurer::disable);
     }
 
-    public static void disableHSTS(HttpSecurity http) throws Exception {
+    public static void disableHSTS(HttpSecurity http) {
         http.headers(headers ->
             // Disable HSTS header, we don't want to force HTTPS for ALL requests
             headers.httpStrictTransportSecurity(HeadersConfigurer.HstsConfig::disable));
     }
 
-    public static void disableUnnecessarySessions(HttpSecurity http) throws Exception {
+    public static void disableUnnecessarySessions(HttpSecurity http) {
         // Don't create unnecessary sessions
         http.sessionManagement(sessionManagement ->
                 sessionManagement.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED));
