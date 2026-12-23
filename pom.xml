@@ -80,9 +80,9 @@ The one packaged without this is 2.15.1
 
         <jsoup.version>1.23.1</jsoup.version>
 
-        <jackson.version>2.22.3</jackson.version>
-        <jackson-databind.version>2.22.3</jackson-databind.version>
-        <jackson-annotations.version>2.22</jackson-annotations.version>
+        <jackson.version>3.3.1</jackson.version>
+        <!-- annotations are still in com.fasterxml.jackson.core (2.x) with Jackson 3 -->
+        <jackson-annotations.version>2.23</jackson-annotations.version>
         <fi.mml.nameregister.version>1.0</fi.mml.nameregister.version>
 
         <tomcat.version>11.0.30</tomcat.version>
@@ -597,14 +597,14 @@ The one packaged without this is 2.15.1
                 <version>${jedis.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-core</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>${jackson-databind.version}</version>
+                <version>${jackson.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
@@ -612,12 +612,7 @@ The one packaged without this is 2.15.1
                 <version>${jackson-annotations.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
+                <groupId>tools.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-xml</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
