@@ -105,7 +105,7 @@ The one packaged without this is 2.15.1
         <mvt.version>1.4.1</mvt.version>
         <flexjson.version>2.0</flexjson.version>
         <!-- https://pdfbox.apache.org/3.0/migration.html -->
-        <pdfbox.version>3.0.7</pdfbox.version>
+        <pdfbox.version>3.0.8</pdfbox.version>
         <!--
         Resilience4J next version (3.0) will require Java 21:
         https://github.com/resilience4j/resilience4j/pull/2415
