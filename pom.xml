@@ -78,7 +78,7 @@ The one packaged without this is 2.15.1
         <xmlgraphics-fop.version>2.12</xmlgraphics-fop.version>
         <poi-ooxml.version>6.0.1</poi-ooxml.version>
 
-        <jsoup.version>1.23.1</jsoup.version>
+        <jsoup.version>1.24.1</jsoup.version>
 
         <jackson.version>3.3.1</jackson.version>
         <!-- annotations are still in com.fasterxml.jackson.core (2.x) with Jackson 3 -->
