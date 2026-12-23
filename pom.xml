@@ -115,7 +115,7 @@ The one packaged without this is 2.15.1
         Resilience4j 2.4.0 uses vulnerable micrometer 1.16.0 version.
         When updating resilience4j, remove micrometer from managed dependencies and try again
          -->
-        <micrometer.version>1.16.7</micrometer.version>
+        <micrometer.version>1.18.1</micrometer.version>
         <!-- Test deps versions -->
         <mockito.version>5.19.0</mockito.version>
         <!-- https://github.com/junit-team/junit-framework/wiki/Upgrading-to-JUnit-6.0 -->
