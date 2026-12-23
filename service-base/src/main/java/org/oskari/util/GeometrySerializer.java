@@ -1,6 +1,5 @@
 package org.oskari.util;
 
-import java.io.IOException;
 
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.Geometry;
@@ -12,13 +11,14 @@ import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.io.SerializedString;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.core.SerializableString;
+import tools.jackson.core.io.SerializedString;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.SerializationContext;
 
-public class GeometrySerializer extends JsonSerializer<Geometry> {
+public class GeometrySerializer extends ValueSerializer<Geometry> {
 
     private static final SerializableString TYPE = new SerializedString("type");
     private static final SerializableString COORDINATES = new SerializedString("coordinates");
@@ -32,7 +32,7 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
     private static final SerializableString GEOMETRYCOLLECTION = new SerializedString("GeometryCollection");
 
     @Override
-    public void serialize(Geometry value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+    public void serialize(Geometry value, JsonGenerator gen, SerializationContext serializers) throws JacksonException {
         if (value instanceof Point p) {
             serializePoint(p, gen);
         } else if (value instanceof LineString ls) {
@@ -52,12 +52,12 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         }
     }
 
-    private void serializeGeometryCollection(GeometryCollection c, JsonGenerator gen, SerializerProvider serializers)
-            throws IOException {
+    private void serializeGeometryCollection(GeometryCollection c, JsonGenerator gen, SerializationContext serializers)
+            throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(GEOMETRYCOLLECTION);
-        gen.writeFieldName(GEOMETRIES);
+        gen.writeName(GEOMETRIES);
         gen.writeStartArray();
         for (int i = 0; i < c.getNumGeometries(); i++) {
             serialize(c.getGeometryN(i), gen, serializers);
@@ -66,29 +66,29 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndObject();
     }
 
-    private static void serializePoint(Point p, JsonGenerator gen) throws IOException {
+    private static void serializePoint(Point p, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(POINT);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         serializeCoordinate(p.getCoordinateSequence(), 0, gen);
         gen.writeEndObject();
     }
 
-    private static void serializeLineString(LineString ls, JsonGenerator gen) throws IOException {
+    private static void serializeLineString(LineString ls, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(LINESTRING);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         serializeCoordinateSequence(ls.getCoordinateSequence(), gen);
         gen.writeEndObject();
     }
 
-    private static void serializePolygon(Polygon po, JsonGenerator gen) throws IOException {
+    private static void serializePolygon(Polygon po, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(POLYGON);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         gen.writeStartArray();
         serializeCoordinateSequence(po.getExteriorRing().getCoordinateSequence(), gen);
         for (int ringIdx = 0; ringIdx < po.getNumInteriorRing(); ringIdx++) {
@@ -98,11 +98,11 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndObject();
     }
 
-    private static void serializeMultiPoint(MultiPoint c, JsonGenerator gen) throws IOException {
+    private static void serializeMultiPoint(MultiPoint c, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(MULTIPOINT);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         gen.writeStartArray();
         for (int geomIdx = 0; geomIdx < c.getNumGeometries(); geomIdx++) {
             Point g = (Point) c.getGeometryN(geomIdx);
@@ -112,11 +112,11 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndObject();
     }
 
-    private static void serializeMultiLineString(MultiLineString c, JsonGenerator gen) throws IOException {
+    private static void serializeMultiLineString(MultiLineString c, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(MULTILINESTRING);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         gen.writeStartArray();
         for (int geomIdx = 0; geomIdx < c.getNumGeometries(); geomIdx++) {
             LineString g = (LineString) c.getGeometryN(geomIdx);
@@ -126,11 +126,11 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndObject();
     }
 
-    private static void serializeMultiPolygon(MultiPolygon c, JsonGenerator gen) throws IOException {
+    private static void serializeMultiPolygon(MultiPolygon c, JsonGenerator gen) throws JacksonException {
         gen.writeStartObject();
-        gen.writeFieldName(TYPE);
+        gen.writeName(TYPE);
         gen.writeString(MULTIPOLYGON);
-        gen.writeFieldName(COORDINATES);
+        gen.writeName(COORDINATES);
         gen.writeStartArray();
         for (int geomIdx = 0; geomIdx < c.getNumGeometries(); geomIdx++) {
             Polygon g = (Polygon) c.getGeometryN(geomIdx);
@@ -145,7 +145,7 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndObject();
     }
 
-    private static void serializeCoordinateSequence(CoordinateSequence seq, JsonGenerator gen) throws IOException {
+    private static void serializeCoordinateSequence(CoordinateSequence seq, JsonGenerator gen) throws JacksonException {
         gen.writeStartArray();
         for (int i = 0; i < seq.size(); i++) {
             serializeCoordinate(seq, i, gen);
@@ -153,7 +153,7 @@ public class GeometrySerializer extends JsonSerializer<Geometry> {
         gen.writeEndArray();
     }
 
-    private static void serializeCoordinate(CoordinateSequence seq, int idx, JsonGenerator gen) throws IOException {
+    private static void serializeCoordinate(CoordinateSequence seq, int idx, JsonGenerator gen) throws JacksonException {
         gen.writeStartArray();
         for (int ordinateIdx = 0; ordinateIdx < seq.getDimension(); ordinateIdx++) {
             gen.writeNumber(seq.getOrdinate(idx, ordinateIdx));

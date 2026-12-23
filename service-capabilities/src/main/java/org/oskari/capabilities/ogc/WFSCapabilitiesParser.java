@@ -1,7 +1,7 @@
 package org.oskari.capabilities.ogc;
 
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.databind.JsonMappingException;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.databind.DatabindException;
 import fi.nls.oskari.annotation.Oskari;
 import fi.nls.oskari.domain.map.OskariLayer;
 import fi.nls.oskari.log.LogFactory;
@@ -56,8 +56,8 @@ public class WFSCapabilitiesParser extends OGCCapabilitiesParser {
             try {
                 OGCAPIFeaturesService service = OGCAPIFeaturesService.fromURL(src.getUrl(), src.getUser(), src.getPass());
                 return listToMap(getOGCAPIFeatures(service));
-            } catch (JsonParseException | JsonMappingException e) {
-                // Don't attach JsonParseException as its an IOException which is detected as root cause and wrong error is sent to user
+            } catch (StreamReadException | DatabindException e) {
+                // Don't attach StreamReadException as its an IOException which is detected as root cause and wrong error is sent to user
                 throw new ServiceException("Error parsing response from url: " + src.getUrl() + " Message: " + e.getMessage());
             } catch (Exception e) {
                 throw new ServiceException("Error occured getting OAPIF capabilities", e);

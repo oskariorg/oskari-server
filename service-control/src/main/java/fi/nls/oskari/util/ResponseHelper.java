@@ -8,7 +8,8 @@ import fi.nls.oskari.log.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -66,7 +67,7 @@ public class ResponseHelper {
         ByteArrayOutputStream baos = new ByteArrayOutputStream(1024);
         try {
             om.writeValue(baos, response);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             LOG.info("Couldn't serialize response to JSON:", e.getMessage());
             LOG.debug(e);
             return;

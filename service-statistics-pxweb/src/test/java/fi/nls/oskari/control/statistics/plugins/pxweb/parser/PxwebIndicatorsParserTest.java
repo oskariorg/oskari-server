@@ -1,6 +1,6 @@
 package fi.nls.oskari.control.statistics.plugins.pxweb.parser;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.control.statistics.data.IdNamePair;
 import fi.nls.oskari.control.statistics.data.StatisticalIndicator;
 import fi.nls.oskari.control.statistics.data.StatisticalIndicatorDataDimension;
