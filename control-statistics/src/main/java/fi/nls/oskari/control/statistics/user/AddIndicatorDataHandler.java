@@ -1,7 +1,8 @@
 package fi.nls.oskari.control.statistics.user;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.annotation.OskariActionRoute;
 import fi.nls.oskari.control.*;
 import fi.nls.oskari.control.statistics.StatisticsHelper;
@@ -109,7 +110,7 @@ public class AddIndicatorDataHandler extends RestActionHandler {
                     .collect(Collectors
                             .toMap( e -> e.getKey(),
                                     e -> new IndicatorValueFloat(e.getValue())));
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new ActionParamsException("Invalid parameter value for key: " + PARAM_DATA + " - expected JSON object");
         }
     }

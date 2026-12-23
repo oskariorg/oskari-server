@@ -1,9 +1,9 @@
 package fi.nls.oskari.control.users;
 
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.annotation.OskariActionRoute;
 import fi.nls.oskari.control.*;
 import fi.nls.oskari.control.users.model.EmailToken;
@@ -77,7 +77,7 @@ public class PasswordResetHandler extends RestActionHandler {
     public void handleGet(ActionParameters params) throws ActionException {
         try {
             ResponseHelper.writeResponse(params, mapper.writeValueAsString(UserHelper.getPasswordRequirements()));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             ResponseHelper.writeError(params, "Couldn't serialize requirements");
         }
     }
@@ -184,8 +184,8 @@ public class PasswordResetHandler extends RestActionHandler {
      * @param request
      * @return
      * @throws IOException
-     * @throws JsonMappingException
-     * @throws JsonParseException
+     * @throws DatabindException
+     * @throws StreamReadException
      */
     @SuppressWarnings("unchecked")
     private final Map<String, String> readJsonFromStream(HttpServletRequest request) throws ActionException {

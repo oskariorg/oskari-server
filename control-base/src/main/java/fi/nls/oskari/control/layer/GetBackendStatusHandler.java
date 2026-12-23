@@ -8,12 +8,12 @@ import java.util.List;
 import org.oskari.service.backendstatus.BackendStatusService;
 import org.oskari.service.backendstatus.BackendStatusServiceMyBatisImpl;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.annotation.JsonSerialize;
 import fi.nls.oskari.annotation.OskariActionRoute;
 import fi.nls.oskari.control.ActionException;
 import fi.nls.oskari.control.ActionHandler;
@@ -58,7 +58,7 @@ public class GetBackendStatusHandler extends ActionHandler {
         try {
             byte[] b = serialize(om, statuses);
             ResponseHelper.writeResponse(params, 200, ResponseHelper.CONTENT_TYPE_JSON_UTF8, b);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LOG.warn(e, "Failed to write JSON!");
             throw new ActionException("Failed to serialize response to JSON!", e);
         }
@@ -82,7 +82,7 @@ public class GetBackendStatusHandler extends ActionHandler {
         return modified;
     }
 
-    protected static byte[] serialize(ObjectMapper om, List<BackendStatus> statuses) throws JsonProcessingException {
+    protected static byte[] serialize(ObjectMapper om, List<BackendStatus> statuses) throws JacksonException {
         return om.writeValueAsBytes(new BackendStatusResponse(statuses));
     }
 
@@ -102,23 +102,23 @@ public class GetBackendStatusHandler extends ActionHandler {
 
     }
 
-    private static class BackendStatusResponseSerializer extends JsonSerializer<List<BackendStatus>> {
+    private static class BackendStatusResponseSerializer extends ValueSerializer<List<BackendStatus>> {
 
         @Override
         public void serialize(List<BackendStatus> value, JsonGenerator gen,
-                              SerializerProvider serializers) throws IOException {
+                              SerializationContext serializers) throws JacksonException {
             gen.writeStartArray();
             for (BackendStatus bs : value) {
                 gen.writeStartObject();
-                gen.writeNumberField("maplayer_id", bs.getMapLayerId());
-                gen.writeStringField("status", bs.getStatus());
-                gen.writeStringField("statusjson", bs.getStatusMessage());
-                gen.writeStringField("infourl", bs.getInfoUrl());
+                gen.writeNumberProperty("maplayer_id", bs.getMapLayerId());
+                gen.writeStringProperty("status", bs.getStatus());
+                gen.writeStringProperty("statusjson", bs.getStatusMessage());
+                gen.writeStringProperty("infourl", bs.getInfoUrl());
                 final Date ts = bs.getTimestamp();
                 if (ts == null) {
-                    gen.writeNullField("ts");
+                    gen.writeNullProperty("ts");
                 } else {
-                    gen.writeNumberField("ts", ts.getTime());
+                    gen.writeNumberProperty("ts", ts.getTime());
                 }
                 gen.writeEndObject();
             }

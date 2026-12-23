@@ -1,8 +1,8 @@
 package fi.nls.oskari.control.statistics.plugins;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.cache.JedisManager;
 import fi.nls.oskari.control.statistics.data.*;
 import fi.nls.oskari.control.statistics.plugins.db.StatisticalDatasource;
@@ -196,7 +196,7 @@ public abstract class StatisticalDatasourcePlugin {
                 return indicator;
             }
             LOG.error("User doesn't have permissions to indicator ", indicatorId);
-        } catch (IOException ex) {
+        } catch (JacksonException ex) {
             LOG.error(ex, "Couldn't read indicator data for is:", indicatorId);
         }
         return null;
@@ -248,7 +248,7 @@ public abstract class StatisticalDatasourcePlugin {
         try {
             String json = MAPPER.writeValueAsString(indicator);
             JedisManager.setex(getIndicatorKey(indicator.getId()), JedisManager.EXPIRY_TIME_DAY * 7, json);
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             LOG.error(ex, "Error updating indicator metadata");
         }
     }
@@ -262,7 +262,7 @@ public abstract class StatisticalDatasourcePlugin {
                 List<StatisticalIndicator> list = MAPPER.readValue(existingJSON, new TypeReference<List<StatisticalIndicator>>(){});
                 existingIndicators.addAll(list);
             }
-        } catch (IOException ex) {
+        } catch (JacksonException ex) {
             // Don't print out the content as it might be pretty long
             LOG.error(ex, "Couldn't read indicator data from existing list queue. Check redis with key", cacheKey);
         }

@@ -29,7 +29,7 @@ import org.oskari.map.myfeatures.input.FeatureCollectionParsers;
 import org.oskari.map.myfeatures.input.FeatureParseException;
 import org.oskari.util.ObjectMapperProvider;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import org.apache.commons.fileupload2.core.FileItem;
 import org.apache.commons.fileupload2.core.FileUploadException;

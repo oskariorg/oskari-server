@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import fi.nls.oskari.cache.JedisManager;
 import fi.nls.oskari.control.statistics.data.StatisticalIndicator;
@@ -36,7 +36,7 @@ public final class DataSourceCacheUpdater extends DataSourceUpdater {
         try {
             String json = MAPPER.writeValueAsString(indicator);
             JedisManager.pushToList(getIndicatorListWorkKey(), json);
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             LOG.error(ex, "Error updating indicator list");
         }
     }
@@ -59,7 +59,7 @@ public final class DataSourceCacheUpdater extends DataSourceUpdater {
             try {
                 StatisticalIndicator indicator = MAPPER.readValue(json, StatisticalIndicator.class);
                 processIndicators.add(indicator);
-            } catch (IOException ex) {
+            } catch (JacksonException ex) {
                 LOG.error(ex, "Couldn't read indicator data from work queue:", json);
             }
             json = JedisManager.popList(workCacheKey, true);

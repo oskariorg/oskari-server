@@ -2,12 +2,13 @@ package fi.nls.oskari.control.admin;
 
 import com.codahale.metrics.MetricFilter;
 import com.codahale.metrics.MetricRegistry;
-import com.codahale.metrics.json.MetricsModule;
+import com.codahale.metrics.jackson3.MetricsModule;
 import com.codahale.metrics.jvm.GarbageCollectorMetricSet;
 import com.codahale.metrics.jvm.MemoryUsageGaugeSet;
 import com.codahale.metrics.jvm.ThreadStatesGaugeSet;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.ObjectWriter;
 import fi.nls.oskari.annotation.OskariActionRoute;
 import fi.nls.oskari.control.*;
 import fi.nls.oskari.log.LogFactory;
@@ -25,8 +26,9 @@ public class MetricsHandler extends RestActionHandler {
     private static final Logger LOG = LogFactory.getLogger(MetricsHandler.class);
     private static final String KEY_METRICS = "metrics";
 
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper().registerModule(
-            new MetricsModule(TimeUnit.SECONDS, TimeUnit.SECONDS, true, MetricFilter.ALL));
+    private static final ObjectMapper OBJECT_MAPPER = JsonMapper.builder()
+            .addModule(new MetricsModule(TimeUnit.SECONDS, TimeUnit.SECONDS, true, MetricFilter.ALL))
+            .build();
 
     @Override
     public void handleGet(ActionParameters params) throws ActionException {

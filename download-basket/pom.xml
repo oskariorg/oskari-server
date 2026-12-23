@@ -33,6 +33,12 @@
 			<artifactId>service-map</artifactId>
 		</dependency>
 		<dependency>
+			<!-- No longer provided transitively by GeoTools 35 -->
+			<groupId>javax.activation</groupId>
+			<artifactId>javax.activation-api</artifactId>
+			<version>1.2.0</version>
+		</dependency>
+		<dependency>
 			<groupId>javax.mail</groupId>
 			<artifactId>mail</artifactId>
 			<version>${javax.mail.version}</version>

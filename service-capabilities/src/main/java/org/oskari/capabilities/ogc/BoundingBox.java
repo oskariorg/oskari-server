@@ -49,6 +49,8 @@ public class BoundingBox {
         return srs.equalsIgnoreCase(this.srs);
     }
 
+    // explicit name keeps the JSON property as "wkt" like with Jackson 2 bean naming
+    @JsonProperty("wkt")
     public String getWKT() {
         // Duplicated from WKTHelper for convenience and not adding the dependency
         return "POLYGON ((" + getMinX() + " " + getMinY() + ", " +

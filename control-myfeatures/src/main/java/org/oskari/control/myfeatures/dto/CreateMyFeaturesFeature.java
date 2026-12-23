@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.locationtech.jts.geom.Geometry;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import fi.nls.oskari.control.ActionParamsException;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesFeature;

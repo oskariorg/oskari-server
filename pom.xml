@@ -47,74 +47,65 @@
         <jdk.version>17</jdk.version>
         <oskari.version>${project.version}</oskari.version>
 
-        <spring.version>6.2.19</spring.version>
-        <spring-security.version>6.5.11</spring-security.version>
+        <spring.version>7.1.1</spring.version>
+        <spring-security.version>7.2.1</spring-security.version>
         <!--
-        session-bom 3.5.5 uses:
-        https://github.com/spring-projects/spring-session/blob/3.5.7/gradle/libs.versions.toml#L41-L43
-        which is aligned with core 6.2.19 and security 6.5.11 versions
-        https://central.sonatype.com/artifact/org.springframework.session/spring-session-bom/3.5.7
-        https://mvnrepository.com/artifact/org.springframework.session/spring-session-bom/3.5.7
-         and spring-data 2025.0.12 (https://github.com/spring-projects/spring-session/blob/3.5.7/gradle/libs.versions.toml#L41)
-         which uses spring-data-redis 3.5.12:
-         - https://github.com/spring-projects/spring-data-redis/releases/tag/3.5.12
-         - https://github.com/spring-projects/spring-data-bom/releases/tag/2025.0.12
-         Which uses Jedis 6.0.0:
-         - https://github.com/spring-projects/spring-data-redis/blob/3.5.12/pom.xml#L27
-         Hence we need the same jedis version
+        session-bom 4.2.0 uses spring-data 2026.1.1 which uses spring-data-redis 4.2.1
+        which uses Jedis 8.0.2 (https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml)
+        Hence we need the same jedis version
          -->
-        <spring.session.version>3.5.7</spring.session.version>
+        <spring.session.version>4.2.0</spring.session.version>
 
-        <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
-        <jakarta.servlet.jsp.version>3.1.0</jakarta.servlet.jsp.version>
-        <jakarta.servlet.jsp.jstl-api.version>3.0.0</jakarta.servlet.jsp.jstl-api.version>
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+        <jakarta.servlet.jsp.version>4.0.0</jakarta.servlet.jsp.version>
+        <jakarta.servlet.jsp.jstl-api.version>3.0.2</jakarta.servlet.jsp.jstl-api.version>
         <jakarta.servlet.jsp.jstl.version>3.0.1</jakarta.servlet.jsp.jstl.version>
 
-        <commons-lang3.version>3.18.0</commons-lang3.version>
-        <commons-text.version>1.14.0</commons-text.version>
-        <commons-codec.version>1.19.0</commons-codec.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version>
+        <commons-text.version>1.15.0</commons-text.version>
+        <commons-codec.version>1.23.0</commons-codec.version>
         <commons-fileupload.version>2.0.0-M5</commons-fileupload.version>
 
 <!-- This will override commons-io to be packaged with version 2.18.0, otherwise
 https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml/5.4.0
-- geotools 34.5 uses 2.21.0 (https://github.com/geotools/geotools/blob/34.x/platform-dependencies/pom.xml#L26)
+- geotools 35.3 uses 2.21.0 (https://github.com/geotools/geotools/blob/35.x/platform-dependencies/pom.xml#L26)
 - fileupload 2.0.0-M2 uses 2.15.1 (https://commons.apache.org/proper/commons-fileupload/commons-fileupload2-jakarta-servlet6/dependency-management.html)
 - poi-ooxml 5.4.0 uses 2.18.0 (https://github.com/apache/poi/blob/REL_5_4_0/build.gradle#L124)
 The one packaged without this is 2.15.1
   -->
-        <commons-io.version>2.21.0</commons-io.version>
+        <commons-io.version>2.22.0</commons-io.version>
         <commons-csv.version>1.14.1</commons-csv.version>
-        <xmlgraphics-fop.version>2.11</xmlgraphics-fop.version>
-        <poi-ooxml.version>5.5.1</poi-ooxml.version>
+        <xmlgraphics-fop.version>2.12</xmlgraphics-fop.version>
+        <poi-ooxml.version>6.0.1</poi-ooxml.version>
 
-        <jsoup.version>1.23.1</jsoup.version>
+        <jsoup.version>1.24.1</jsoup.version>
 
-        <jackson.version>2.22.3</jackson.version>
-        <jackson-databind.version>2.22.3</jackson-databind.version>
-        <jackson-annotations.version>2.22</jackson-annotations.version>
+        <jackson.version>3.3.1</jackson.version>
+        <!-- annotations are still in com.fasterxml.jackson.core (2.x) with Jackson 3 -->
+        <jackson-annotations.version>2.23</jackson-annotations.version>
         <fi.mml.nameregister.version>1.0</fi.mml.nameregister.version>
 
-        <tomcat.version>10.1.62</tomcat.version>
-        <mybatis.version>3.5.19</mybatis.version>
+        <tomcat.version>11.0.30</tomcat.version>
+        <mybatis.version>3.6.0</mybatis.version>
         <!-- Version 12 of Flywaydb uses Jackson 3.x -->
-        <flyway.version>11.20.3</flyway.version>
-        <postgresql.version>42.7.13</postgresql.version>
-        <hikaricp.version>7.0.2</hikaricp.version>
+        <flyway.version>13.15.0</flyway.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <hikaricp.version>7.1.0</hikaricp.version>
 
-        <!-- https://github.com/spring-projects/spring-data-redis/blob/3.5.0/pom.xml#L27 -->
-        <jedis.version>6.1.0</jedis.version>
-        <!-- Jedis depends on org.json/json https://github.com/redis/jedis/blob/v6.0.0/pom.xml#L83 -->
-        <json.version>20260719</json.version>
+        <!-- https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml -->
+        <jedis.version>8.1.0</jedis.version>
+        <!-- Jedis depends on org.json/json -->
+        <json.version>20261213</json.version>
 
-        <quartz-scheduler.version>2.5.0</quartz-scheduler.version>
+        <quartz-scheduler.version>2.5.2</quartz-scheduler.version>
 
-        <geotools.version>34.5</geotools.version>
+        <geotools.version>35.3</geotools.version>
         <jts.version>1.20.0</jts.version>
         <!-- https://github.com/ElectronicChartCentre/java-vector-tile -->
         <mvt.version>1.4.1</mvt.version>
         <flexjson.version>2.0</flexjson.version>
         <!-- https://pdfbox.apache.org/3.0/migration.html -->
-        <pdfbox.version>3.0.7</pdfbox.version>
+        <pdfbox.version>3.0.8</pdfbox.version>
         <!--
         Resilience4J next version (3.0) will require Java 21:
         https://github.com/resilience4j/resilience4j/pull/2415
@@ -124,20 +115,20 @@ The one packaged without this is 2.15.1
         Resilience4j 2.4.0 uses vulnerable micrometer 1.16.0 version.
         When updating resilience4j, remove micrometer from managed dependencies and try again
          -->
-        <micrometer.version>1.16.7</micrometer.version>
+        <micrometer.version>1.18.1</micrometer.version>
         <!-- Test deps versions -->
-        <mockito.version>5.19.0</mockito.version>
+        <mockito.version>5.25.0</mockito.version>
         <!-- https://github.com/junit-team/junit-framework/wiki/Upgrading-to-JUnit-6.0 -->
         <junit.version>6.0.3</junit.version>
-        <hamcrest.version>2.2</hamcrest.version>
-        <xmlunit.version>2.11.0</xmlunit.version>
-        <h2database.version>2.4.240</h2database.version>
-        <h2gis.version>2.2.5</h2gis.version>
+        <hamcrest.version>3.0</hamcrest.version>
+        <xmlunit.version>2.14.1</xmlunit.version>
+        <h2database.version>2.6.260</h2database.version>
+        <h2gis.version>2.2.7</h2gis.version>
 
         <log4j.version>2.26.1</log4j.version>
 
         <slf4j.version>2.0.18</slf4j.version>
-        <metrics.version>4.2.36</metrics.version>
+        <metrics.version>4.2.40</metrics.version>
     </properties>
 
     <dependencies>
@@ -546,18 +537,8 @@ The one packaged without this is 2.15.1
 
             <dependency>
                 <groupId>io.dropwizard.metrics</groupId>
-                <artifactId>metrics-json</artifactId>
+                <artifactId>metrics-jackson3</artifactId>
                 <version>${metrics.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-core</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-databind</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
             <dependency>
@@ -606,14 +587,14 @@ The one packaged without this is 2.15.1
                 <version>${jedis.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-core</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>${jackson-databind.version}</version>
+                <version>${jackson.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
@@ -621,12 +602,7 @@ The one packaged without this is 2.15.1
                 <version>${jackson-annotations.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
+                <groupId>tools.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-xml</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
