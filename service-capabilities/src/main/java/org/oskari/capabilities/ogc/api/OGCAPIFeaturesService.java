@@ -10,11 +10,12 @@ import org.oskari.ogcapi.OpenAPILink;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import fi.nls.oskari.util.IOHelper;
 import org.oskari.capabilities.CapabilitiesService;
@@ -24,11 +25,9 @@ import org.oskari.ogcapi.OGCAPIReqClasses;
 import org.oskari.ogcapi.features.*;
 
 public class OGCAPIFeaturesService {
-    private static final ObjectMapper OM;
-    static {
-        OM = new ObjectMapper();
-        OM.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-    }
+    private static final ObjectMapper OM = JsonMapper.builder()
+            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+            .build();
 
     @JsonProperty(value="reqClasses")
     private final OGCAPIReqClasses reqClasses;
@@ -96,10 +95,10 @@ public class OGCAPIFeaturesService {
         return getCollectionsPath(endPoint, collectionId) + "/items";
     }
 
-    public String toJSON() throws JsonProcessingException {
+    public String toJSON() throws JacksonException {
         return OM.writeValueAsString(this);
     }
-    public static byte[] toJSON(OGCAPIFeaturesService service) throws JsonProcessingException {
+    public static byte[] toJSON(OGCAPIFeaturesService service) throws JacksonException {
         return OM.writeValueAsBytes(service);
     }
 
@@ -129,7 +128,7 @@ public class OGCAPIFeaturesService {
     }
 
     static <T> T load(InputStream in, Class<T> clazz)
-            throws JsonParseException, JsonMappingException, IOException {
+            throws StreamReadException, DatabindException, IOException {
         return OM.readValue(in, clazz);
     }
 

@@ -1,7 +1,7 @@
 package org.oskari.control.layer.status;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.annotation.Oskari;
 import fi.nls.oskari.cache.JedisManager;
 import fi.nls.oskari.log.LogFactory;
@@ -168,7 +168,7 @@ public class LayerStatusService extends OskariComponent {
     private LayerStatus readFromJSON(String status) {
         try {
             return MAPPER.readValue(status, LayerStatus.class);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new ServiceRuntimeException("Unable to deserialize status", e);
         }
     }
@@ -176,7 +176,7 @@ public class LayerStatusService extends OskariComponent {
     private String writeAsJSON(LayerStatus status) {
         try {
             return MAPPER.writeValueAsString(status);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new ServiceRuntimeException("Unable to serialize status", e);
         }
     }

@@ -13,7 +13,7 @@ import org.locationtech.jts.geom.GeometryFactory;
 import org.oskari.control.myfeatures.dto.CreateMyFeaturesFeature;
 import org.oskari.util.ObjectMapperProvider;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import fi.nls.oskari.control.ActionParameters;
 

@@ -47,27 +47,18 @@
         <jdk.version>17</jdk.version>
         <oskari.version>${project.version}</oskari.version>
 
-        <spring.version>6.2.19</spring.version>
-        <spring-security.version>6.5.11</spring-security.version>
+        <spring.version>7.1.1</spring.version>
+        <spring-security.version>7.2.1</spring-security.version>
         <!--
-        session-bom 3.5.5 uses:
-        https://github.com/spring-projects/spring-session/blob/3.5.7/gradle/libs.versions.toml#L41-L43
-        which is aligned with core 6.2.19 and security 6.5.11 versions
-        https://central.sonatype.com/artifact/org.springframework.session/spring-session-bom/3.5.7
-        https://mvnrepository.com/artifact/org.springframework.session/spring-session-bom/3.5.7
-         and spring-data 2025.0.12 (https://github.com/spring-projects/spring-session/blob/3.5.7/gradle/libs.versions.toml#L41)
-         which uses spring-data-redis 3.5.12:
-         - https://github.com/spring-projects/spring-data-redis/releases/tag/3.5.12
-         - https://github.com/spring-projects/spring-data-bom/releases/tag/2025.0.12
-         Which uses Jedis 6.0.0:
-         - https://github.com/spring-projects/spring-data-redis/blob/3.5.12/pom.xml#L27
-         Hence we need the same jedis version
+        session-bom 4.2.0 uses spring-data 2026.1.1 which uses spring-data-redis 4.2.1
+        which uses Jedis 8.0.2 (https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml)
+        Hence we need the same jedis version
          -->
-        <spring.session.version>3.5.7</spring.session.version>
+        <spring.session.version>4.2.0</spring.session.version>
 
-        <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
-        <jakarta.servlet.jsp.version>3.1.0</jakarta.servlet.jsp.version>
-        <jakarta.servlet.jsp.jstl-api.version>3.0.0</jakarta.servlet.jsp.jstl-api.version>
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+        <jakarta.servlet.jsp.version>4.0.0</jakarta.servlet.jsp.version>
+        <jakarta.servlet.jsp.jstl-api.version>3.0.2</jakarta.servlet.jsp.jstl-api.version>
         <jakarta.servlet.jsp.jstl.version>3.0.1</jakarta.servlet.jsp.jstl.version>
 
         <commons-lang3.version>3.18.0</commons-lang3.version>
@@ -89,21 +80,21 @@ The one packaged without this is 2.15.1
 
         <jsoup.version>1.23.1</jsoup.version>
 
-        <jackson.version>2.22.3</jackson.version>
-        <jackson-databind.version>2.22.3</jackson-databind.version>
-        <jackson-annotations.version>2.22</jackson-annotations.version>
+        <jackson.version>3.3.1</jackson.version>
+        <!-- annotations are still in com.fasterxml.jackson.core (2.x) with Jackson 3 -->
+        <jackson-annotations.version>2.23</jackson-annotations.version>
         <fi.mml.nameregister.version>1.0</fi.mml.nameregister.version>
 
-        <tomcat.version>10.1.62</tomcat.version>
+        <tomcat.version>11.0.30</tomcat.version>
         <mybatis.version>3.5.19</mybatis.version>
         <!-- Version 12 of Flywaydb uses Jackson 3.x -->
         <flyway.version>11.20.3</flyway.version>
         <postgresql.version>42.7.13</postgresql.version>
         <hikaricp.version>7.0.2</hikaricp.version>
 
-        <!-- https://github.com/spring-projects/spring-data-redis/blob/3.5.0/pom.xml#L27 -->
-        <jedis.version>6.1.0</jedis.version>
-        <!-- Jedis depends on org.json/json https://github.com/redis/jedis/blob/v6.0.0/pom.xml#L83 -->
+        <!-- https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml -->
+        <jedis.version>8.0.2</jedis.version>
+        <!-- Jedis depends on org.json/json -->
         <json.version>20260719</json.version>
 
         <quartz-scheduler.version>2.5.0</quartz-scheduler.version>
@@ -137,7 +128,7 @@ The one packaged without this is 2.15.1
         <log4j.version>2.26.1</log4j.version>
 
         <slf4j.version>2.0.18</slf4j.version>
-        <metrics.version>4.2.36</metrics.version>
+        <metrics.version>4.2.40</metrics.version>
     </properties>
 
     <dependencies>
@@ -546,18 +537,8 @@ The one packaged without this is 2.15.1
 
             <dependency>
                 <groupId>io.dropwizard.metrics</groupId>
-                <artifactId>metrics-json</artifactId>
+                <artifactId>metrics-jackson3</artifactId>
                 <version>${metrics.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-core</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-databind</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
             <dependency>
@@ -606,14 +587,14 @@ The one packaged without this is 2.15.1
                 <version>${jedis.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-core</artifactId>
                 <version>${jackson.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>${jackson-databind.version}</version>
+                <version>${jackson.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
@@ -621,12 +602,7 @@ The one packaged without this is 2.15.1
                 <version>${jackson-annotations.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
+                <groupId>tools.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-xml</artifactId>
                 <version>${jackson.version}</version>
             </dependency>

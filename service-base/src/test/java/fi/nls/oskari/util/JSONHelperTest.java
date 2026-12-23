@@ -1,7 +1,8 @@
 package fi.nls.oskari.util;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.SerializationFeature;
 import org.json.JSONObject;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -85,8 +86,9 @@ public class JSONHelperTest {
         String fromJSONObject = obj.toString();
         Assertions.assertEquals(input, fromJSONObject, "toString() should match");
 
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
+        ObjectMapper mapper = JsonMapper.builder()
+                .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
+                .build();
         String fromMapByJackson = mapper.writeValueAsString(map);
         Assertions.assertEquals(input, fromMapByJackson, "Jackson output should match");
     }

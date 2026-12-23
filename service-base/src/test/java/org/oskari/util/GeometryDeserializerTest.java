@@ -13,10 +13,11 @@ import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 public class GeometryDeserializerTest {
 
@@ -26,15 +27,14 @@ public class GeometryDeserializerTest {
     @BeforeAll
     public static void init() {
         gf = new GeometryFactory();
-        om = new ObjectMapper();
         SimpleModule jtsModule = new SimpleModule();
         jtsModule.addDeserializer(Geometry.class, new GeometryDeserializer(gf));
         jtsModule.addSerializer(Geometry.class, new GeometrySerializer());
-        om.registerModule(jtsModule);
+        om = JsonMapper.builder().addModule(jtsModule).build();
     }
 
     @Test
-    public void testPoint() throws JsonMappingException, JsonProcessingException {
+    public void testPoint() throws DatabindException, JacksonException {
         String s = "{'type': 'Point','coordinates': [125.6, 10.1]}".replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
         Assertions.assertTrue(g instanceof Point);
@@ -47,7 +47,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testLineString() throws JsonMappingException, JsonProcessingException {
+    public void testLineString() throws DatabindException, JacksonException {
         String s = "{'type': 'LineString', 'coordinates': [ [100.0, 0.0], [101.0, 1.0] ]}".replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
         Assertions.assertTrue(g instanceof LineString);
@@ -63,7 +63,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testPolygonNoHoles() throws JsonMappingException, JsonProcessingException {
+    public void testPolygonNoHoles() throws DatabindException, JacksonException {
         String s = "{'type':'Polygon','coordinates':[[[100.0,0.0],[101.0,0.0],[101.0,1.0],[100.0,1.0],[100.0,0.0]]]}"
                 .replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
@@ -87,7 +87,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testPolygonWithHoles() throws JsonMappingException, JsonProcessingException {
+    public void testPolygonWithHoles() throws DatabindException, JacksonException {
         String s = "{'type':'Polygon','coordinates':[[[100.0,0.0],[101.0,0.0],[101.0,1.0],[100.0,1.0],[100.0,0.0]],[[100.8,0.8],[100.8,0.2],[100.2,0.2],[100.2,0.8],[100.8,0.8]]]}"
                 .replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
@@ -125,7 +125,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testMultiPoint() throws JsonMappingException, JsonProcessingException {
+    public void testMultiPoint() throws DatabindException, JacksonException {
         String s = "{'type':'MultiPoint','coordinates':[[100.0,0.0],[101.0,1.0]]}".replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
         Assertions.assertTrue(g instanceof MultiPoint);
@@ -141,7 +141,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testMultiLineString() throws JsonMappingException, JsonProcessingException {
+    public void testMultiLineString() throws DatabindException, JacksonException {
         String s = "{'type':'MultiLineString','coordinates':[[[100.0,0.0],[101.0,1.0]],[[102.0,2.0],[103.0,3.0]]]}"
                 .replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
@@ -165,7 +165,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testMultiPolygon() throws JsonMappingException, JsonProcessingException {
+    public void testMultiPolygon() throws DatabindException, JacksonException {
         String s = "{'type':'MultiPolygon','coordinates':[[[[102.0,2.0],[103.0,2.0],[103.0,3.0],[102.0,3.0],[102.0,2.0]]],[[[100.0,0.0],[101.0,0.0],[101.0,1.0],[100.0,1.0],[100.0,0.0]],[[100.2,0.2],[100.2,0.8],[100.8,0.8],[100.8,0.2],[100.2,0.2]]]]}"
                 .replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
@@ -224,7 +224,7 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testGeometryCollection() throws JsonMappingException, JsonProcessingException {
+    public void testGeometryCollection() throws DatabindException, JacksonException {
         String s = "{'type':'GeometryCollection','geometries':[{'type':'Point','coordinates':[100.0,0.0]},{'type':'LineString','coordinates':[[101.0,0.0],[102.0,1.0]]}]}"
                 .replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
@@ -251,14 +251,14 @@ public class GeometryDeserializerTest {
     }
 
     @Test
-    public void testEmptyGeometry() throws JsonMappingException, JsonProcessingException {
+    public void testEmptyGeometry() throws DatabindException, JacksonException {
         String s = "{'type': 'LineString', 'coordinates': []}".replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
         Assertions.assertTrue(g.isEmpty());
     }
 
     @Test
-    public void moreEsoteric() throws JsonMappingException, JsonProcessingException {
+    public void moreEsoteric() throws DatabindException, JacksonException {
         String s = "{'geometries': null, 'coordinates': [ [99999999999, -0], [9876543210.000000001, 1, 5.0] ], 'type': 'LineString'}".replace('\'', '"');
         Geometry g = om.readValue(s, Geometry.class);
 

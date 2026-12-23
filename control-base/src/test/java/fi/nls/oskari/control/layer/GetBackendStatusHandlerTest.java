@@ -1,7 +1,7 @@
 package fi.nls.oskari.control.layer;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.control.ActionException;
 import fi.nls.oskari.control.ActionParameters;
 import fi.nls.oskari.domain.map.BackendStatus;
@@ -41,7 +41,7 @@ public class GetBackendStatusHandlerTest extends JSONActionRouteTest {
 
     @Test
     public void whenStatusIsErrorAndStatusMessageStartsWithUnknownShouldBeChangedToUnknownInResponse()
-            throws JsonProcessingException, UnsupportedEncodingException, ActionException {
+            throws JacksonException, UnsupportedEncodingException, ActionException {
         ByteArrayOutputStream responseBody = new ByteArrayOutputStream();
         Map<String, String> queryParams = new TreeMap<>();
         queryParams.put(GetBackendStatusHandler.PARAM_SUBSET, GetBackendStatusHandler.SUBSET_ALL_KNOWN);
@@ -63,7 +63,7 @@ public class GetBackendStatusHandlerTest extends JSONActionRouteTest {
 
     @Test
     public void whenNoParamsSpecifiedReturnsOnlyAlerts()
-            throws JsonProcessingException, UnsupportedEncodingException, ActionException {
+            throws JacksonException, UnsupportedEncodingException, ActionException {
         ByteArrayOutputStream responseBody = new ByteArrayOutputStream();
         ActionParameters params = new ActionParameters();
         params.setRequest(mockHttpServletRequest());

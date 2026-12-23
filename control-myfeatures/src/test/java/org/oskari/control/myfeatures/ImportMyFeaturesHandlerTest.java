@@ -196,7 +196,7 @@ public class ImportMyFeaturesHandlerTest extends JSONActionRouteTest {
             }
         };
         handler.setMyFeaturesService(stubService());
-        handler.setObjectMapper(new com.fasterxml.jackson.databind.ObjectMapper());
+        handler.setObjectMapper(new tools.jackson.databind.ObjectMapper());
         handler.init();
         return handler;
     }
