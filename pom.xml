@@ -121,7 +121,7 @@ The one packaged without this is 2.15.1
         <!-- https://github.com/junit-team/junit-framework/wiki/Upgrading-to-JUnit-6.0 -->
         <junit.version>6.0.3</junit.version>
         <hamcrest.version>3.0</hamcrest.version>
-        <xmlunit.version>2.11.0</xmlunit.version>
+        <xmlunit.version>2.14.1</xmlunit.version>
         <h2database.version>2.4.240</h2database.version>
         <h2gis.version>2.2.5</h2gis.version>
 
