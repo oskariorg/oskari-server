@@ -86,7 +86,7 @@ The one packaged without this is 2.15.1
         <fi.mml.nameregister.version>1.0</fi.mml.nameregister.version>
 
         <tomcat.version>11.0.30</tomcat.version>
-        <mybatis.version>3.5.19</mybatis.version>
+        <mybatis.version>3.6.0</mybatis.version>
         <!-- Version 12 of Flywaydb uses Jackson 3.x -->
         <flyway.version>11.20.3</flyway.version>
         <postgresql.version>42.7.13</postgresql.version>
