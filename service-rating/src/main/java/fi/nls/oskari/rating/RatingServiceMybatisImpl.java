@@ -1,8 +1,6 @@
 package fi.nls.oskari.rating;
 
 import fi.nls.oskari.db.DatasourceHelper;
-import fi.nls.oskari.domain.map.MyPlace;
-import fi.nls.oskari.domain.map.MyPlaceCategory;
 import fi.nls.oskari.log.LogFactory;
 import fi.nls.oskari.log.Logger;
 import fi.nls.oskari.mybatis.MyBatisHelper;

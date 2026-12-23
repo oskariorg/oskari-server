@@ -6,7 +6,6 @@ import fi.nls.oskari.db.DatasourceHelper;
 import org.oskari.user.User;
 import org.oskari.util.ObjectMapperProvider;
 
-import fi.nls.oskari.domain.map.MyPlaceCategory;
 import fi.nls.oskari.domain.map.OskariLayer;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesLayer;
 import fi.nls.oskari.domain.map.myfeatures.MyFeaturesLayerInfo;
@@ -15,7 +14,6 @@ import fi.nls.oskari.log.LogFactory;
 import fi.nls.oskari.log.Logger;
 import fi.nls.oskari.map.layer.OskariLayerService;
 import fi.nls.oskari.map.layer.formatters.LayerJSONFormatter;
-import fi.nls.oskari.myplaces.MyPlacesService;
 import fi.nls.oskari.service.OskariComponentManager;
 import fi.nls.oskari.util.ConversionHelper;
 import fi.nls.oskari.util.JSONHelper;
@@ -68,9 +66,7 @@ public class MapfullHandler extends BundleHandler {
     private static final String TERRAIN_TOKEN = PropertyUtil.getOptional("oskari.map.terrain.token");
     private static final String TERRAIN_URL = PropertyUtil.getOptional("oskari.map.terrain.url");
 
-    private static final String PREFIX_MYPLACES = "myplaces_";
     private static final String PREFIX_MYFEATURES = "myf_";
-    private static final Set<String> BUNDLES_HANDLING_MYPLACES_LAYERS = ConversionHelper.asSet(ViewModifier.BUNDLE_MYPLACES3);
 
     private static final String PLUGIN_LAYERSELECTION = "Oskari.mapframework.bundle.mapmodule.plugin.LayerSelectionPlugin";
     private static final String PLUGIN_GEOLOCATION = "Oskari.mapframework.bundle.mapmodule.plugin.GeoLocationPlugin";
@@ -78,7 +74,6 @@ public class MapfullHandler extends BundleHandler {
 
     public static final String EPSG_PROJ4_FORMATS = "epsg_proj4_formats.json";
 
-    private static MyPlacesService myPlaceService = null;
     private static MyFeaturesService myFeaturesService;
     private static OskariLayerService mapLayerService;
 
@@ -87,7 +82,6 @@ public class MapfullHandler extends BundleHandler {
 
 
     public void init() {
-        myPlaceService = OskariComponentManager.getComponentOfType(MyPlacesService.class);
         myFeaturesService = OskariComponentManager.getComponentOfType(MyFeaturesService.class);
         mapLayerService = OskariComponentManager.getComponentOfType(OskariLayerService.class);
         epsgInit();
@@ -239,7 +233,6 @@ public class MapfullHandler extends BundleHandler {
 
         // Create a list of layer ids
         final List<Integer> layerIdList = new ArrayList<>();
-        final List<Long> publishedMyPlaces = new ArrayList<>();
         final List<UUID> publishedMyFeatures = new ArrayList<>();
 
         for (int i = 0; i < layersArray.length(); i++) {
@@ -250,16 +243,7 @@ public class MapfullHandler extends BundleHandler {
                 if (layerId == null || layerIdList.contains(layerId)) {
                     continue;
                 }
-                // special handling for myplaces layers
-                if (layerId.startsWith(PREFIX_MYPLACES)) {
-                    final long categoryId =
-                            ConversionHelper.getLong(layerId.substring(PREFIX_MYPLACES.length()), -1);
-                    if (categoryId != -1) {
-                        publishedMyPlaces.add(categoryId);
-                    } else {
-                        LOGGER.warn("Found my places layer in selected. Error parsing id with category id: ", layerId);
-                    }
-                } else if (layerId.startsWith(PREFIX_MYFEATURES)) {
+                if (layerId.startsWith(PREFIX_MYFEATURES)) {
                     try {
                         UUID myFeaturesLayerId = MyFeaturesLayer.parseLayerId(layerId).get();
                         publishedMyFeatures.add(myFeaturesLayerId);
@@ -304,54 +288,8 @@ public class MapfullHandler extends BundleHandler {
 
         // construct layers JSON
         final JSONArray prefetch = getLayersArray(struct);
-        appendMyPlacesLayers(prefetch, publishedMyPlaces, user, viewID, lang, bundleIds, mapSRS);
         appendMyFeaturesLayers(prefetch, publishedMyFeatures, user, viewID, lang, bundleIds, mapSRS);
         return prefetch;
-    }
-
-    private static boolean isMyplacesBundlePresent(Set<String> bundleIdList) {
-        for(String bundleId : BUNDLES_HANDLING_MYPLACES_LAYERS) {
-            if(bundleIdList.contains(bundleId)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static void appendMyPlacesLayers(final JSONArray layerList,
-                                             final List<Long> publishedMyPlaces,
-                                             final User user,
-                                             final long viewID,
-                                             final String lang,
-                                             final Set<String> bundleIds,
-                                             final String mapSrs) {
-        if (publishedMyPlaces.isEmpty() || !DatasourceHelper.isModuleEnabled("myplaces")) {
-            return;
-        }
-        final boolean myPlacesBundlePresent = isMyplacesBundlePresent(bundleIds);
-        // get myplaces categories from service and generate layer jsons
-        final String uuid = user.getUuid();
-        final List<MyPlaceCategory> myPlacesLayers = myPlaceService
-                .getMyPlaceLayersById(publishedMyPlaces);
-
-        for (MyPlaceCategory mpLayer : myPlacesLayers) {
-            if (!mpLayer.isPublished() && !mpLayer.isOwnedBy(uuid)) {
-                LOGGER.info("Found my places layer in selected that is no longer published. ViewID:",
-                        viewID, "Myplaces layerId:", mpLayer.getId());
-                // no longer published -> skip if isn't current users layer
-                continue;
-            }
-            if (myPlacesBundlePresent && mpLayer.isOwnedBy(uuid)) {
-                // if the layer is users own -> myplaces2 bundle handles it
-                // so if myplaces2 is present we must skip the users layers
-                continue;
-            }
-
-            JSONObject myPlaceLayer = MyPlacesService.parseLayerToJSON(mpLayer, mapSrs, lang);
-            // Get as WFS layer
-            JSONHelper.putValue(myPlaceLayer, LayerJSONFormatter.KEY_TYPE, OskariLayer.TYPE_WFS);
-            layerList.put(myPlaceLayer);
-        }
     }
 
     private static void appendMyFeaturesLayers(

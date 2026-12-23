@@ -219,7 +219,7 @@ public class GetWFSVectorTileHandler extends AbstractWFSFeaturesHandler {
             Optional<UserDataLayerService> contentProcessor) {
         List<TileCoord> tilesToLoad = getTilesToLoad(targetZ, z, x, y);
 
-        // Oskari-specific layers (myplaces/myfeatures) don't apply maxFeatures limit
+        // Oskari-specific layers (myfeatures) don't apply maxFeatures limit
         int maxFeatures = contentProcessor.isPresent() ? Integer.MAX_VALUE : OskariWFSClient.getMaxFeatures(layer);
         boolean hasMore = false;
         DefaultFeatureCollection sfc = new DefaultFeatureCollection();

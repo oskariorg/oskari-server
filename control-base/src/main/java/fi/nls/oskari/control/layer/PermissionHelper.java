@@ -50,7 +50,7 @@ public class PermissionHelper {
             if (!acceptInternal) {
                 throw new ActionDeniedException("User doesn't have permissions for requested layer");
             }
-            // myplaces etc don't have resources
+            // userlayer/myfeatures don't have resources
             return layer;
         }
 

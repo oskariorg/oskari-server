@@ -23,7 +23,7 @@ public class SearchHandler extends BundleHandler {
     }
 
     /**
-     * Updates the query URL from the myplaces2 configuration
+     * Updates the search configuration
      * @param params
      * @return
      * @throws ModifierException
