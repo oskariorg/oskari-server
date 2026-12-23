@@ -73,7 +73,7 @@ https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml/5.4.0
 - poi-ooxml 5.4.0 uses 2.18.0 (https://github.com/apache/poi/blob/REL_5_4_0/build.gradle#L124)
 The one packaged without this is 2.15.1
   -->
-        <commons-io.version>2.21.0</commons-io.version>
+        <commons-io.version>2.22.0</commons-io.version>
         <commons-csv.version>1.14.1</commons-csv.version>
         <xmlgraphics-fop.version>2.11</xmlgraphics-fop.version>
         <poi-ooxml.version>5.5.1</poi-ooxml.version>
