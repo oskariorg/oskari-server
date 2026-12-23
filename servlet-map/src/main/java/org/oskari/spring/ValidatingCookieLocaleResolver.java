@@ -16,8 +16,8 @@ public class ValidatingCookieLocaleResolver extends CookieLocaleResolver {
     protected String[] supportedLocales;
     protected String[] supportedLanguages;
 
-    public ValidatingCookieLocaleResolver() {
-        super();
+    public ValidatingCookieLocaleResolver(String cookieName) {
+        super(cookieName);
     }
 
     public void setSupportedLocales(String[] locales) {
@@ -51,7 +51,8 @@ public class ValidatingCookieLocaleResolver extends CookieLocaleResolver {
             request.setAttribute(CookieLocaleResolver.LOCALE_REQUEST_ATTRIBUTE_NAME, locale);
             return locale;
         }
-        return super.determineDefaultLocale(request);
+        Locale defaultLocale = getDefaultLocale();
+        return defaultLocale != null ? defaultLocale : request.getLocale();
     }
 
 }
