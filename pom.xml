@@ -95,7 +95,7 @@ The one packaged without this is 2.15.1
         <!-- https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml -->
         <jedis.version>8.1.0</jedis.version>
         <!-- Jedis depends on org.json/json -->
-        <json.version>20260719</json.version>
+        <json.version>20261213</json.version>
 
         <quartz-scheduler.version>2.5.0</quartz-scheduler.version>
 
