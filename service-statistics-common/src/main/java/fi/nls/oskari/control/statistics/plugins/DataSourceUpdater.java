@@ -1,7 +1,8 @@
 package fi.nls.oskari.control.statistics.plugins;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import fi.nls.oskari.cache.JedisManager;
 import fi.nls.oskari.control.statistics.data.StatisticalIndicator;
 import fi.nls.oskari.log.LogFactory;
@@ -73,14 +74,15 @@ public abstract class DataSourceUpdater implements Runnable {
         });
 
 
-        final ObjectMapper listMapper = new ObjectMapper();
         // skip f.ex. description and source when writing list
-        listMapper.addMixIn(StatisticalIndicator.class, JacksonIndicatorListMixin.class);
+        final ObjectMapper listMapper = JsonMapper.builder()
+                .addMixIn(StatisticalIndicator.class, JacksonIndicatorListMixin.class)
+                .build();
         // write new indicator list
         try {
             String result = listMapper.writeValueAsString(nonDuplicates);
             JedisManager.setex(plugin.getIndicatorListKey(), JedisManager.EXPIRY_TIME_DAY * 7, result);
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             LOG.error(ex, "Error updating indicator list");
         }
     }

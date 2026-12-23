@@ -1,24 +1,24 @@
 package org.oskari.util;
 
-import java.io.IOException;
 import java.util.Collection;
 import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.SerializationContext;
 
-public class JSONObjectSerializer extends JsonSerializer<JSONObject> {
+public class JSONObjectSerializer extends ValueSerializer<JSONObject> {
 
     @Override
-    public void serialize(JSONObject value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+    public void serialize(JSONObject value, JsonGenerator gen, SerializationContext serializers) throws JacksonException {
         writeValue(value, gen);
     }
 
-    private static void writeValue(Object value, JsonGenerator gen) throws IOException {
+    private static void writeValue(Object value, JsonGenerator gen) throws JacksonException {
         if (value == null || value.equals(null)) {
             gen.writeNull();
         } else if (value instanceof String) {
@@ -36,7 +36,7 @@ public class JSONObjectSerializer extends JsonSerializer<JSONObject> {
         } else if (value instanceof JSONObject j) {
             gen.writeStartObject();
             for (String key : j.keySet()) {
-                gen.writeFieldName(key);
+                gen.writeName(key);
                 writeValue(j.opt(key), gen);
             }
             gen.writeEndObject();

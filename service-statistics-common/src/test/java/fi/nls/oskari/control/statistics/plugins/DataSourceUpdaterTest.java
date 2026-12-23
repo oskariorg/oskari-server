@@ -1,6 +1,7 @@
 package fi.nls.oskari.control.statistics.plugins;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import fi.nls.oskari.control.statistics.data.StatisticalIndicator;
 import fi.nls.oskari.control.statistics.data.StatisticalIndicatorDataDimension;
@@ -30,8 +31,9 @@ public class DataSourceUpdaterTest {
         final String fullIndicator = IOHelper.readString(getClass().getResourceAsStream("indicator_full.json"));
         StatisticalIndicator indicator = MAPPER.readValue(fullIndicator, StatisticalIndicator.class);
 
-        final ObjectMapper listMapper = new ObjectMapper();
-        listMapper.addMixIn(StatisticalIndicator.class, JacksonIndicatorListMixin.class);
+        final ObjectMapper listMapper = JsonMapper.builder()
+                .addMixIn(StatisticalIndicator.class, JacksonIndicatorListMixin.class)
+                .build();
 
         final String expectedListItem = IOHelper.readString(getClass().getResourceAsStream("indicator_listitem.json"));
         String result = listMapper.writeValueAsString(indicator);

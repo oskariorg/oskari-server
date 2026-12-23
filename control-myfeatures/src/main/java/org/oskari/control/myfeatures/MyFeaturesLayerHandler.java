@@ -1,7 +1,7 @@
 package org.oskari.control.myfeatures;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import fi.nls.oskari.annotation.OskariActionRoute;
 import fi.nls.oskari.control.ActionException;
 import fi.nls.oskari.control.ActionParameters;
@@ -99,7 +99,7 @@ public class MyFeaturesLayerHandler extends RestActionHandler {
             jsonStyle = new JSONObject(om.writeValueAsString(createLayer.getStyle()));
             layer.getLayerOptions().setDefaultFeatureStyle(jsonStyle);
 
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new ActionParamsException("Failed to parse style from payload", e);
         }
 

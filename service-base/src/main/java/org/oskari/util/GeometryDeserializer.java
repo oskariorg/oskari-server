@@ -1,6 +1,5 @@
 package org.oskari.util;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,13 +11,13 @@ import org.locationtech.jts.geom.LinearRing;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-public class GeometryDeserializer extends JsonDeserializer<Geometry> {
+public class GeometryDeserializer extends ValueDeserializer<Geometry> {
 
     private final GeometryFactory gf;
 
@@ -31,7 +30,7 @@ public class GeometryDeserializer extends JsonDeserializer<Geometry> {
     }
 
     @Override
-    public Geometry deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
+    public Geometry deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         if (!p.isExpectedStartObjectToken()) {
             ctxt.handleUnexpectedToken(Geometry.class, p);
         }
@@ -41,7 +40,7 @@ public class GeometryDeserializer extends JsonDeserializer<Geometry> {
         List<Geometry> geometries = null;
 
         while (p.nextToken() != JsonToken.END_OBJECT) {
-            if (p.currentToken() != JsonToken.FIELD_NAME) {
+            if (p.currentToken() != JsonToken.PROPERTY_NAME) {
                 continue;
             }
             switch (p.getText().toLowerCase()) {
@@ -100,7 +99,7 @@ public class GeometryDeserializer extends JsonDeserializer<Geometry> {
     };
 
     private static GeometryType parseType(JsonParser p, DeserializationContext ctxt)
-            throws IOException, JacksonException {
+            throws JacksonException {
         JsonToken t = p.nextToken();
         if (t != JsonToken.VALUE_STRING) {
             ctxt.handleUnexpectedToken(Geometry.class, p);
@@ -109,7 +108,7 @@ public class GeometryDeserializer extends JsonDeserializer<Geometry> {
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    private Object parseCoordinates(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
+    private Object parseCoordinates(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         int depth = 0;
         List[] tree = new List[4];
 
