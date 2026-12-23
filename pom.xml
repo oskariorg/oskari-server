@@ -93,7 +93,7 @@ The one packaged without this is 2.15.1
         <hikaricp.version>7.1.0</hikaricp.version>
 
         <!-- https://github.com/spring-projects/spring-data-redis/blob/4.2.1/pom.xml -->
-        <jedis.version>8.0.2</jedis.version>
+        <jedis.version>8.1.0</jedis.version>
         <!-- Jedis depends on org.json/json -->
         <json.version>20260719</json.version>
 
