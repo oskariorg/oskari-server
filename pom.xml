@@ -97,7 +97,7 @@ The one packaged without this is 2.15.1
         <!-- Jedis depends on org.json/json -->
         <json.version>20261213</json.version>
 
-        <quartz-scheduler.version>2.5.0</quartz-scheduler.version>
+        <quartz-scheduler.version>2.5.2</quartz-scheduler.version>
 
         <geotools.version>35.3</geotools.version>
         <jts.version>1.20.0</jts.version>
