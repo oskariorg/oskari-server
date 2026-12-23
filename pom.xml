@@ -128,7 +128,7 @@ The one packaged without this is 2.15.1
         <log4j.version>2.26.1</log4j.version>
 
         <slf4j.version>2.0.18</slf4j.version>
-        <metrics.version>4.2.36</metrics.version>
+        <metrics.version>4.2.40</metrics.version>
     </properties>
 
     <dependencies>
@@ -537,18 +537,8 @@ The one packaged without this is 2.15.1
 
             <dependency>
                 <groupId>io.dropwizard.metrics</groupId>
-                <artifactId>metrics-json</artifactId>
+                <artifactId>metrics-jackson3</artifactId>
                 <version>${metrics.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-core</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>com.fasterxml.jackson.core</groupId>
-                        <artifactId>jackson-databind</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
             <dependency>
